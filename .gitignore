@@ -1,0 +1,10 @@
+node_modules/
+dist/
+_local_archive/
+.impeccable/
+.netlify/
+*.zip
+*.log
+.env*
+.DS_Store
+Thumbs.db
