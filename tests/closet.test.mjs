@@ -132,6 +132,14 @@ test('Agrupa y ordena el catálogo por corte, color y marca correctamente',()=>{
   assert.deepEqual(byColor.map(g=>g.label),['Negro','Blanco'])
   const byBrand=groupClosetItems(items,null,'brand','top')
   assert.deepEqual(byBrand.map(g=>g.label),['Aéropostale','H&M','Mango','Zara'])
+  const pants=[
+    {id:'E2',slot:'pants',cut:'straight',color:'#17181c',name:'Jeans Standard Fit negros',brand:'Pull&Bear',size:''},
+    {id:'C3',slot:'pants',cut:'straight',color:'#18191d',name:'Pantalón de vestir negro a cuadros',brand:'Zara',size:'S'},
+    {id:'D2',slot:'pants',cut:'slim',color:'#4b698e',name:'Jeans Slim Fit básico azul medio',brand:'Zara',size:''},
+    {id:'C1',slot:'pants',cut:'tech',color:'#151619',name:'Pantalón Técnico Confort negro',brand:'Zara',size:''},
+  ]
+  const pantsByCut=groupClosetItems(pants,null,'cut','pants')
+  assert.deepEqual(pantsByCut.map(g=>g.label),['Jeans Slim Fit','Jeans Standard Fit','Técnico Confort','Vestir / Recto'])
 })
 test('Unifica prendas propias y Por comprar en un solo catálogo, agrupa por estado y calcula impacto de compra',()=>{
   const base={

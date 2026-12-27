@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.1.0",
-  "assetVersion": "13",
+  "assetVersion": "14",
   "project": "ClosetMax",
   "namespace": "antigravity",
   "generatedAt": "2026-12-27",
@@ -365,6 +365,45 @@
         }
       },
       "notes": "Color exacto confirmado por el usuario en Zara MX (v1=605259717 -> Azul medio 0774/333/427): mezclilla azul medio lavada más fresca y clara que la referencia 400, desgaste natural en muslos y rodillas, pespunte ocre/ámbar, botón y remaches metálicos plateados y parche trasero café camel."
+    },
+    {
+      "id": "E2",
+      "status": "completed_phase7_photo",
+      "brand": "Pull&Bear",
+      "name": "Jeans Standard Fit negros",
+      "reference": "Pull&Bear Standard Fit · Mezclilla negra",
+      "officialUrl": "https://www.pullandbear.com/mx/jeans-standard-fit-n6429",
+      "referenceVerification": "confirmed_user_owned",
+      "category": "pants",
+      "cut": "straight",
+      "cutLabel": "Standard Fit Mezclilla",
+      "color": {
+        "name": "Negro",
+        "hex": "#17181c"
+      },
+      "size": "",
+      "sizeConfirmed": false,
+      "materials": [
+        {
+          "zone": "denim_shell_and_pockets",
+          "composition": "100% algodón (mezclilla negra mate de peso medio-alto)",
+          "fabricType": "mezclilla_negra"
+        },
+        {
+          "zone": "waist_tack_button",
+          "composition": "Botón metálico mate oscuro, remaches discretos y 5 bolsillos clásicos",
+          "fabricType": "metal_oscuro"
+        }
+      ],
+      "paths": {
+        "thumbnail": "thumbnails/E2_thumb.webp",
+        "personLayer": "layers/pants_E2.webp",
+        "renders": {
+          "front": "renders/E2_front.webp",
+          "back": "renders/E2_front.webp"
+        }
+      },
+      "notes": "Jeans Standard Fit negros de Pull&Bear confirmados en clóset: corte recto estándar de pierna limpia (más holgado y estructurado en rodilla y tobillo que los Zara Slim Fit), mezclilla negra mate de 5 bolsillos y caída limpia con quiebre ligero sin doblez."
     },
     {
       "id": "L1",

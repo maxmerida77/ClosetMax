@@ -1,4 +1,4 @@
-const CACHE = 'closetmax-v13'
+const CACHE = 'closetmax-v14'
 const BASE = new URL('./', self.location.href).href
 const toUrl = (rel) => new URL(rel, BASE).href
 
@@ -10,7 +10,7 @@ const CORE = [
   toUrl('./icons/icon-512.png'),
   toUrl('./icons/apple-touch-icon.png'),
   toUrl('./prendas-3d/antigravity/manifest.json'),
-  toUrl('./prendas-3d/antigravity/layers/person_base_170cm.webp?v=13'),
+  toUrl('./prendas-3d/antigravity/layers/person_base_170cm.webp?v=14'),
 ]
 
 self.addEventListener('install', (event) => {

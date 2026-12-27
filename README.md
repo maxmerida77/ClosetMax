@@ -1,6 +1,6 @@
 # ClosetMax
 
-**Probador virtual fotorrealista y clóset digital personal** (estatura base **170 cm**, 44 prendas reales + candidatas de compra) desarrollado como **PWA 100 % estática, local y sin APIs externas**.
+**Probador virtual fotorrealista y clóset digital personal** (estatura base **170 cm**, 45 prendas reales + candidatas de compra) desarrollado como **PWA 100 % estática, local y sin APIs externas**.
 
 - **Demo en vivo (GitHub Pages):** https://maxmerida77.github.io/ClosetMax/
 - **Instalable en teléfono (iOS / Android):** ábrelo desde Safari o Chrome y agrega a tu pantalla de inicio para usarlo como app nativa con caché offline.

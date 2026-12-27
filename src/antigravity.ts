@@ -574,12 +574,15 @@ export function detectCutGroup(
   }
   if (p.slot === 'pants') {
     if (p.cut === 'tech' || /t[eé]cnico|confort/.test(text)) {
-      return { key: 'pants-tech', label: includeSlotPrefix ? 'Pantalones · Técnico Confort' : 'Técnico Confort', rank: 21 }
+      return { key: 'pants-tech', label: includeSlotPrefix ? 'Pantalones · Técnico Confort' : 'Técnico Confort', rank: 22 }
+    }
+    if (/standard/.test(text) || (/jean|mezclilla/.test(text) && (p.cut === 'straight' || /recto/.test(text)))) {
+      return { key: 'pants-jeans-standard', label: includeSlotPrefix ? 'Pantalones · Jeans Standard' : 'Jeans Standard Fit', rank: 21 }
     }
     if (/jean|mezclilla/.test(text) || p.cut === 'slim') {
       return { key: 'pants-jeans', label: includeSlotPrefix ? 'Pantalones · Jeans Slim' : 'Jeans Slim Fit', rank: 20 }
     }
-    return { key: 'pants-dress', label: includeSlotPrefix ? 'Pantalones · Vestir / Recto' : 'Vestir / Recto', rank: 22 }
+    return { key: 'pants-dress', label: includeSlotPrefix ? 'Pantalones · Vestir / Recto' : 'Vestir / Recto', rank: 23 }
   }
   if (p.slot === 'outer') {
     if (/su[eé]ter|punto/.test(text)) {
@@ -861,6 +864,8 @@ export function buildRealRunwayOutfits(catalog: AntigravityCatalog | null, items
   const fallbackShoe = shoesOrder[0] ?? (has('s5') ? 's5' : undefined)
 
   const candidates: Array<{ id: string; name: string; ids: string[]; shoe?: string }> = [
+    { id: 'real-k1-e2-m1', name: 'Contraste recto · Relaxed blanca XS + Standard negro Pull&Bear + Samba', ids: ['K1', 'E2'], shoe: 'M1' },
+    { id: 'real-a1-e2-l1-m4', name: 'Monocromo denim · Slim S + Standard negro + L1 + PUMA Suede', ids: ['A1', 'E2', 'L1'], shoe: 'M4' },
     { id: 'real-p3-d2-m2', name: 'Smart-casual · Polo marino P3 + Jeans medio + VEJA', ids: ['P3', 'D2'], shoe: 'M2' },
     { id: 'real-a3-c1-m1', name: 'Limpio · Slim azul marino A3 + Técnico negro + Samba', ids: ['A3', 'C1'], shoe: 'M1' },
     { id: 'real-a1-d2-l1-m1', name: 'Capas casual · Slim S + Jeans medio + L1 + Samba OG', ids: ['A1', 'D2', 'L1'], shoe: 'M1' },
