@@ -1,0 +1,1536 @@
+{
+  "schemaVersion": "1.1.0",
+  "assetVersion": "13",
+  "project": "ClosetMax",
+  "namespace": "antigravity",
+  "generatedAt": "2026-12-27",
+  "phase": "Inventario depurado — 25/25 prendas reales ordenadas por corte y color + 19 en Por comprar",
+  "presentationStyle": "photorealistic_editorial_catalog",
+  "deliveryMode": "local_static_no_api",
+  "modularEngine": {
+    "architecture": "O(N)_pixel_locked_photo_layers",
+    "basePerson": "layers/person_base_170cm.webp",
+    "resolution": [
+      864,
+      1152
+    ],
+    "zOrder": [
+      "base",
+      "shoes",
+      "pants",
+      "top",
+      "outer"
+    ]
+  },
+  "integrationGuide": "INTEGRACION_FOTOREALISTA.md",
+  "userPreferences": {
+    "heightCm": 170,
+    "lookbookModel": "neutral_editorial_170cm_anchor",
+    "pantsHemPreference": "clean_slight_break_no_cuff",
+    "confirmedSizes": {
+      "slimTees": "S",
+      "relaxedTees": "XS",
+      "regularTees": "S",
+      "sweatshirtsAndHoodies": "S",
+      "jackets": "S"
+    }
+  },
+  "referenceAvatar": {
+    "gender": "male",
+    "referenceHeightCm": 170,
+    "defaultBodyCm": {
+      "height": 170,
+      "chest": 92,
+      "waist": 78,
+      "hips": 94
+    },
+    "coordinateSystem": {
+      "units": "meters",
+      "origin": "floor_center_between_feet",
+      "upAxis": "+Y",
+      "frontAxis": "+Z",
+      "leftAxis": "+X",
+      "avatarLocalScaleFactor": 105.88235294117646,
+      "avatarLocalScaleFormula": "180 / 1.70"
+    }
+  },
+  "tooling": {
+    "catalogPhotography": "Fotografía de estudio tipo maniquí invisible (frente y espalda, 864x1152) + lookbook editorial en modelo masculino de 170 cm",
+    "thumbnailExtraction": "source/make_thumbs.py (OpenCV GrabCut / matte cálido-neutro + descontaminación de bordes, 768x1024 RGBA)",
+    "models3d": "Blender 5.3.0 (mallas GLB con mapas PBR embebidos conservadas como respaldo 3D para Three.js)",
+    "verificationScript": "source/verify_antigravity.mjs",
+    "bodyFitHelper": "source/fit_helper.mjs",
+    "referenceNotes": "references/fase1_referencias.md"
+  },
+  "confirmedInventory": [
+    {
+      "id": "A1",
+      "status": "completed_phase1_photo",
+      "brand": "Mango",
+      "name": "Playera Slim Fit negra",
+      "reference": "Mango Man · Slim Fit Algodón",
+      "officialUrl": "https://shop.mango.com/mx/es/c/hombre/camisetas/basicas_25184483",
+      "referenceVerification": "user_confirmed_mango_slim",
+      "category": "top",
+      "cut": "slim",
+      "cutLabel": "Slim Fit",
+      "color": {
+        "name": "Negro",
+        "hex": "#131316"
+      },
+      "size": "S",
+      "sizeConfirmed": true,
+      "materials": [
+        {
+          "zone": "body_and_sleeves",
+          "composition": "100% algodón orgánico (punto jersey fino entallado Slim Fit)",
+          "fabricType": "algodon_ligero"
+        },
+        {
+          "zone": "crewneck_collar",
+          "composition": "Canalé 1x1 estrecho (~1.5 cm) en algodón",
+          "fabricType": "tejido_acanalado"
+        }
+      ],
+      "geometry": {
+        "triangles": 36336,
+        "boundsCm": {
+          "width": 56.2,
+          "height": 63.7,
+          "depth": 28.9
+        },
+        "yRangeCm": [
+          80.9,
+          144.6
+        ],
+        "reusablePatternGroup": "tee_slim_setin"
+      },
+      "paths": {
+        "thumbnail": "thumbnails/A1_thumb.webp",
+        "personLayer": "layers/top_A1.webp",
+        "renders": {
+          "front": "renders/A1_front.webp",
+          "back": "renders/A1_back.webp"
+        }
+      },
+      "notes": "Confirmada por el usuario: Mango Man Slim Fit negra talla S. Hombros clásicos montados (set-in), cuello redondo estrecho, mangas cortas ajustadas a medio bíceps y torso entallado limpio sin logotipos."
+    },
+    {
+      "id": "B2",
+      "status": "completed_phase5_photo",
+      "brand": "Mango",
+      "name": "Playera Slim Fit blanca",
+      "reference": "Mango Man · Slim Fit Algodón",
+      "officialUrl": "https://shop.mango.com/mx/es/c/hombre/camisetas/basicas_25184483",
+      "referenceVerification": "user_confirmed_mango_slim",
+      "category": "top",
+      "cut": "slim",
+      "cutLabel": "Slim Fit",
+      "color": {
+        "name": "Blanco",
+        "hex": "#f2f2f0"
+      },
+      "size": "S",
+      "sizeConfirmed": true,
+      "materials": [
+        {
+          "zone": "body_and_sleeves",
+          "composition": "100% algodón orgánico (punto jersey fino entallado Slim Fit)",
+          "fabricType": "algodon_ligero"
+        },
+        {
+          "zone": "crewneck_collar",
+          "composition": "Canalé 1x1 estrecho (~1.5 cm) en algodón blanco",
+          "fabricType": "tejido_acanalado"
+        }
+      ],
+      "paths": {
+        "thumbnail": "thumbnails/B2_thumb.webp",
+        "personLayer": "layers/top_B2.webp",
+        "renders": {
+          "front": "renders/B2_front.webp",
+          "back": "renders/B2_front.webp"
+        }
+      },
+      "notes": "Confirmada por el usuario: Mango Man Slim Fit blanca talla S (silueta entallada limpia sin logotipos, par de tu Mango Slim Fit negra A1)."
+    },
+    {
+      "id": "K1",
+      "status": "completed_phase1_photo",
+      "brand": "H&M",
+      "name": "Playera Relaxed Fit blanca",
+      "reference": "1309319011",
+      "officialUrl": "https://www2.hm.com/es_mx/productpage.1309319011.html",
+      "referenceVerification": "catalog_article_search_hm_403",
+      "category": "top",
+      "cut": "relaxed",
+      "cutLabel": "Relaxed Fit",
+      "color": {
+        "name": "Blanco",
+        "hex": "#eeede8"
+      },
+      "size": "XS",
+      "sizeConfirmed": true,
+      "materials": [
+        {
+          "zone": "body_and_sleeves",
+          "composition": "100% algodón (punto de peso medio ~190 gsm)",
+          "fabricType": "algodon_peso_medio",
+          "pbr": {
+            "roughnessRange": [
+              0.83,
+              0.95
+            ],
+            "specularIORLevel": 0.075,
+            "metallic": 0.0
+          }
+        },
+        {
+          "zone": "crewneck_collar",
+          "composition": "Canalé 1x1 estructurado de algodón (~2.1 cm)",
+          "fabricType": "tejido_acanalado",
+          "pbr": {
+            "roughnessRange": [
+              0.84,
+              0.95
+            ],
+            "specularIORLevel": 0.075,
+            "metallic": 0.0
+          }
+        }
+      ],
+      "geometry": {
+        "triangles": 38128,
+        "boundsCm": {
+          "width": 57.4,
+          "height": 68.9,
+          "depth": 29.1
+        },
+        "yRangeCm": [
+          76.4,
+          145.3
+        ],
+        "reusablePatternGroup": "hm_relaxed_1309319"
+      },
+      "paths": {
+        "thumbnail": "thumbnails/K1_thumb.webp",
+        "personLayer": "layers/top_K1.webp",
+        "renders": {
+          "front": "renders/K1_front.webp",
+          "back": "renders/K1_back.webp"
+        }
+      },
+      "notes": "Talla XS confirmada por el usuario (en 170 cm conserva hombros caídos y caída relajada sin exceso de largo). Mismo patrón base reutilizable para K2 (1309319003 azul, XS) y K3 (1309319012 gris oscuro, XS). Cuello acanalado más ancho y estructurado (~2.1 cm) y mangas amplias. Fotografiada sobre fondo piedra cálido (#d8d6d0) para contraste limpio con blanco óptico."
+    },
+    {
+      "id": "C1",
+      "status": "completed_phase1_photo",
+      "brand": "Zara",
+      "name": "Pantalón Técnico Confort negro",
+      "reference": "4391/440/800",
+      "officialUrl": "https://www.zara.com/mx/es/pantalon-tecnico-confort-p04391440.html?v1=548066493",
+      "referenceVerification": "visual_verified_official_page",
+      "category": "pants",
+      "cut": "tech",
+      "cutLabel": "Regular Fit Técnico",
+      "color": {
+        "name": "Negro",
+        "hex": "#131417"
+      },
+      "size": null,
+      "sizeConfirmed": false,
+      "materials": [
+        {
+          "zone": "main_trouser",
+          "composition": "86% poliamida reciclada certificada RCS, 14% elastano",
+          "fabricType": "tejido_tecnico",
+          "pbr": {
+            "roughnessRange": [
+              0.63,
+              0.79
+            ],
+            "specularIORLevel": 0.15,
+            "metallic": 0.0
+          }
+        },
+        {
+          "zone": "front_button",
+          "composition": "Resina mate tono sobre tono (4 orificios)",
+          "fabricType": "boton_resina",
+          "pbr": {
+            "roughness": 0.38,
+            "metallic": 0.05
+          }
+        }
+      ],
+      "geometry": {
+        "triangles": 33706,
+        "boundsCm": {
+          "width": 34.1,
+          "height": 86.3,
+          "depth": 24.7
+        },
+        "yRangeCm": [
+          10.3,
+          96.6
+        ]
+      },
+      "paths": {
+        "thumbnail": "thumbnails/C1_thumb.webp",
+        "personLayer": "layers/pants_C1.webp",
+        "renders": {
+          "front": "renders/C1_front.webp",
+          "back": "renders/C1_back.webp"
+        }
+      },
+      "notes": "Verificado directamente en Zara MX: frente liso sin pinzas, pretina estructurada sin fruncido exterior ni cordón, 6 trabillas (2 traseras flanqueando la costura central), botón mate negro y bragueta con cierre, bolsillos laterales oblicuos, dos bolsillos traseros de vivo simple sin botón ni solapa con pinzas verticales superiores, sin bolsas cargo."
+    },
+    {
+      "id": "D2",
+      "status": "completed_phase1_photo",
+      "brand": "Zara",
+      "name": "Jeans Slim Fit básico azul medio",
+      "reference": "0774/333/427",
+      "officialUrl": "https://www.zara.com/mx/es/jeans-slim-fit-basico-p00774333.html?v1=605259717",
+      "referenceVerification": "visual_verified_official_page",
+      "category": "pants",
+      "cut": "slim",
+      "cutLabel": "Slim Fit Mezclilla",
+      "color": {
+        "name": "Azul medio",
+        "hex": "#4b698e"
+      },
+      "size": null,
+      "sizeConfirmed": false,
+      "materials": [
+        {
+          "zone": "denim_shell_and_pockets",
+          "composition": "99% algodón, 1% elastano",
+          "fabricType": "mezclilla_lavada",
+          "pbr": {
+            "roughnessRange": [
+              0.76,
+              0.95
+            ],
+            "specularIORLevel": 0.1,
+            "metallic": 0.0
+          }
+        },
+        {
+          "zone": "waist_tack_button",
+          "composition": "Metal acabado níquel cepillado",
+          "fabricType": "metal_plateado",
+          "pbr": {
+            "roughness": 0.28,
+            "metallic": 0.88
+          }
+        },
+        {
+          "zone": "pocket_rivets",
+          "composition": "Metal acabado cobre envejecido",
+          "fabricType": "metal_cobre",
+          "pbr": {
+            "roughness": 0.32,
+            "metallic": 0.86
+          }
+        },
+        {
+          "zone": "rear_waist_patch",
+          "composition": "Parche liso tipo piel color camel (sin texto ni logotipo)",
+          "fabricType": "piel_mate",
+          "pbr": {
+            "roughness": 0.72,
+            "metallic": 0.0
+          }
+        }
+      ],
+      "geometry": {
+        "triangles": 37424,
+        "boundsCm": {
+          "width": 33.2,
+          "height": 88.1,
+          "depth": 25.0
+        },
+        "yRangeCm": [
+          7.9,
+          95.9
+        ]
+      },
+      "paths": {
+        "thumbnail": "thumbnails/D2_thumb.webp",
+        "personLayer": "layers/pants_D2.webp",
+        "renders": {
+          "front": "renders/D2_front.webp",
+          "back": "renders/D2_back.webp"
+        }
+      },
+      "notes": "Color exacto confirmado por el usuario en Zara MX (v1=605259717 -> Azul medio 0774/333/427): mezclilla azul medio lavada más fresca y clara que la referencia 400, desgaste natural en muslos y rodillas, pespunte ocre/ámbar, botón y remaches metálicos plateados y parche trasero café camel."
+    },
+    {
+      "id": "L1",
+      "status": "completed_phase1_photo",
+      "brand": "Zara",
+      "name": "Chamarra combinada acolchada negra",
+      "reference": "6096/800/800",
+      "officialUrl": "https://www.zara.com/mx/es/chamarra-combinada-acolchada-p06096800.html?v1=605305811&v2=2600615",
+      "referenceVerification": "visual_verified_official_page",
+      "category": "outer",
+      "cut": "jacket",
+      "cutLabel": "Combinada Acolchada",
+      "color": {
+        "name": "Negro combinado",
+        "hexBody": "#18191d",
+        "hexSleeves": "#0f0f12"
+      },
+      "size": "S",
+      "sizeConfirmed": true,
+      "materials": [
+        {
+          "zone": "quilted_body_and_stand_collar",
+          "composition": "Exterior 100% poliéster, forro 100% poliéster, relleno 100% poliéster",
+          "fabricType": "poliester_acolchado",
+          "pbr": {
+            "roughnessRange": [
+              0.52,
+              0.69
+            ],
+            "specularIORLevel": 0.22,
+            "metallic": 0.0
+          }
+        },
+        {
+          "zone": "knit_sleeves_and_cuffs",
+          "composition": "63% algodón, 37% poliéster (punto sudadera elástico)",
+          "fabricType": "punto_sudadera_mate",
+          "pbr": {
+            "roughnessRange": [
+              0.82,
+              0.96
+            ],
+            "specularIORLevel": 0.065,
+            "metallic": 0.0
+          }
+        },
+        {
+          "zone": "front_zipper",
+          "composition": "Cremallera metálica/moldeada acabado oscuro tono sobre tono",
+          "fabricType": "metal_gunmetal",
+          "pbr": {
+            "roughness": 0.34,
+            "metallic": 0.86
+          }
+        }
+      ],
+      "geometry": {
+        "triangles": 66604,
+        "boundsCm": {
+          "width": 59.0,
+          "height": 67.3,
+          "depth": 33.4
+        },
+        "yRangeCm": [
+          83.4,
+          150.7
+        ]
+      },
+      "paths": {
+        "thumbnail": "thumbnails/L1_thumb.webp",
+        "personLayer": "layers/outer_L1.webp",
+        "outerStyle": "open",
+        "renders": {
+          "front": "renders/L1_front.webp",
+          "back": "renders/L1_back.webp"
+        }
+      },
+      "notes": "Verificado directamente en Zara MX: acolchado horizontal en 5 franjas (4 costuras) tanto al frente como en la espalda, cuello alto acolchado en la misma tela poliéster mate, mangas en punto algodón-poliéster más mate y profundo, puños estrechos elastizados (~1.8 cm), bajo con elástico fruncido (~2.5 cm) y bolsillos verticales de vivo ancho sin cremallera."
+    },
+    {
+      "id": "M1",
+      "status": "completed_phase2_photo",
+      "brand": "adidas",
+      "name": "Samba OG blancos clásicos",
+      "reference": "Samba OG · Cloud White / Core Black / Gum",
+      "category": "shoes",
+      "cut": "sneaker",
+      "cutLabel": "Low-top Clásico",
+      "color": {
+        "name": "Blanco / Negro / Suela Gum",
+        "hex": "#f2f1ed"
+      },
+      "size": "",
+      "sizeConfirmed": false,
+      "materials": [
+        {
+          "zone": "upper_leather",
+          "composition": "Piel lisa blanca de grano fino con 3 franjas dentadas y talón negros",
+          "fabricType": "piel_lisa"
+        },
+        {
+          "zone": "t_toe_overlay",
+          "composition": "Puntera en T de gamuza gris claro (Clear Granite)",
+          "fabricType": "gamuza"
+        },
+        {
+          "zone": "outsole",
+          "composition": "Suela cupsole de goma caramelo translúcida (Gum)",
+          "fabricType": "caucho_gum"
+        }
+      ],
+      "paths": {
+        "thumbnail": "thumbnails/M1_thumb.webp",
+        "personLayer": "layers/shoes_M1.webp",
+        "personOverlay": "renders/shoe_layer_M1.webp",
+        "renders": {
+          "front": "renders/M1_front.webp",
+          "back": "renders/M1_front.webp"
+        }
+      },
+      "notes": "Variante confirmada por el usuario: Samba OG blancos clásicos con franjas/talón negros, puntera gris de gamuza y suela caramelo. Incluye capa dinámica alineada al píxel para probarse sobre todas las combinaciones en persona de 170 cm."
+    },
+    {
+      "id": "M2",
+      "status": "completed_phase2_photo",
+      "brand": "VEJA",
+      "name": "Campo blancos (V negra)",
+      "reference": "VEJA Campo · Extra-White / Black",
+      "category": "shoes",
+      "cut": "sneaker",
+      "cutLabel": "Minimalista Piel",
+      "color": {
+        "name": "Blanco / V Negra / Crema",
+        "hex": "#f4f3ee"
+      },
+      "size": "",
+      "sizeConfirmed": false,
+      "materials": [
+        {
+          "zone": "upper_leather",
+          "composition": "Piel granulada Extra-White con puntera lisa sin perforaciones",
+          "fabricType": "piel_granulada"
+        },
+        {
+          "zone": "v_logo_and_heel",
+          "composition": "Logotipo V lateral y talón en negro mate",
+          "fabricType": "piel_mate"
+        },
+        {
+          "zone": "outsole",
+          "composition": "Suela vulcanizada de caucho natural tono blanco/crema",
+          "fabricType": "caucho_crema"
+        }
+      ],
+      "paths": {
+        "thumbnail": "thumbnails/M2_thumb.webp",
+        "personLayer": "layers/shoes_M2.webp",
+        "renders": {
+          "front": "renders/M2_front.webp",
+          "back": "renders/M2_front.webp"
+        }
+      },
+      "notes": "Variante confirmada por el usuario: VEJA Campo blancos en piel granulada con logotipo V y talón negros y suela crema. Incluye capa dinámica alineada al píxel para probarse sobre todas las combinaciones en persona de 170 cm."
+    },
+    {
+      "id": "M3",
+      "status": "completed_phase2_photo",
+      "brand": "adidas",
+      "name": "Gazelle clásicos negros",
+      "reference": "Gazelle · Core Black / Cloud White",
+      "category": "shoes",
+      "cut": "sneaker",
+      "cutLabel": "Gamuza Clásico",
+      "color": {
+        "name": "Negro gamuza / Franjas blancas",
+        "hex": "#16171a"
+      },
+      "size": "",
+      "sizeConfirmed": false,
+      "materials": [
+        {
+          "zone": "upper_suede",
+          "composition": "Gamuza negra aterciopelada de pelo corto con puntera en T",
+          "fabricType": "gamuza_negra"
+        },
+        {
+          "zone": "stripes_and_heel",
+          "composition": "3 franjas dentadas, lengüeta texturizada y talón en blanco",
+          "fabricType": "piel_blanca"
+        },
+        {
+          "zone": "outsole",
+          "composition": "Suela baja clásica de goma blanca lisa (no Indoor)",
+          "fabricType": "caucho_blanco"
+        }
+      ],
+      "paths": {
+        "thumbnail": "thumbnails/M3_thumb.webp",
+        "personLayer": "layers/shoes_M3.webp",
+        "personOverlay": "renders/shoe_layer_M3.webp",
+        "renders": {
+          "front": "renders/M3_front.webp",
+          "back": "renders/M3_front.webp"
+        }
+      },
+      "notes": "Variante confirmada por el usuario: Gazelle clásicos negros de gamuza con franjas, talón y suela blancos. Incluye capa dinámica alineada al píxel para probarse sobre todas las combinaciones en persona de 170 cm."
+    },
+    {
+      "id": "K6",
+      "status": "completed_phase5_photo",
+      "brand": "H&M",
+      "name": "Playera Regular Fit negra",
+      "reference": "0685816002",
+      "officialUrl": "https://www2.hm.com/es_mx/productpage.0685816002.html",
+      "referenceVerification": "catalog_article_search_hm_403",
+      "category": "top",
+      "cut": "regular",
+      "cutLabel": "Regular Fit",
+      "color": {
+        "name": "Negro",
+        "hex": "#161619"
+      },
+      "size": "S",
+      "sizeConfirmed": true,
+      "materials": [
+        {
+          "zone": "body_and_sleeves",
+          "composition": "100% algodón (punto jersey ligero H&M Basics ~205 g, mismo corte que K4 gris jaspeado)",
+          "fabricType": "algodon_ligero"
+        },
+        {
+          "zone": "crewneck_collar",
+          "composition": "Canalé 1x1 clásico de algodón",
+          "fabricType": "tejido_acanalado"
+        }
+      ],
+      "paths": {
+        "thumbnail": "thumbnails/K6_thumb.webp",
+        "personLayer": "layers/top_K6.webp",
+        "renders": {
+          "front": "renders/K6_front.webp",
+          "back": "renders/K6_front.webp"
+        }
+      },
+      "notes": "Confirmada por el usuario (0685816002, talla S): exactamente la misma línea H&M Basics Regular Fit que tu gris jaspeado K4 (0685816053), en negro mate sólido. Reemplaza las duplicadas de H&M Slim Fit."
+    },
+    {
+      "id": "B",
+      "status": "completed_phase2_photo",
+      "brand": "Zara",
+      "name": "Playera Slim Fit básica /01 blanca",
+      "reference": "5584/401/250",
+      "officialUrl": "https://www.zara.com/mx/es/playera-slim-fit-basica--01-p05584401.html",
+      "referenceVerification": "visual_verified_official_page",
+      "category": "top",
+      "cut": "slim",
+      "cutLabel": "Slim Fit Ligera",
+      "color": {
+        "name": "Blanco óptico",
+        "hex": "#f2f2f0"
+      },
+      "size": "S",
+      "sizeConfirmed": true,
+      "materials": [
+        {
+          "zone": "body_and_sleeves",
+          "composition": "95% algodón, 5% elastano (punto ligero de caída fluida)",
+          "fabricType": "algodon_elastico_ligero"
+        },
+        {
+          "zone": "crewneck_collar",
+          "composition": "Canalé estrecho (~1.5 cm) de algodón con elastano",
+          "fabricType": "tejido_acanalado"
+        }
+      ],
+      "paths": {
+        "thumbnail": "thumbnails/B_thumb.webp",
+        "personLayer": "layers/top_B.webp",
+        "renders": {
+          "front": "renders/B_front.webp",
+          "back": "renders/B_front.webp"
+        }
+      },
+      "notes": "Verificada directamente en Zara MX. Talla S confirmada: blanco óptico limpio, hombros clásicos montados (set-in), cuello estrecho (~1.5 cm) y ajuste ceñido al torso — contraste directo frente a K1 (Relaxed Fit XS de 100% algodón peso medio)."
+    },
+    {
+      "id": "K2",
+      "status": "completed_phase5_photo",
+      "brand": "H&M",
+      "name": "Playera Relaxed Fit azul marino",
+      "reference": "1309319003",
+      "officialUrl": "https://www2.hm.com/es_mx/productpage.1309319003.html",
+      "referenceVerification": "catalog_article_search_hm_403",
+      "category": "top",
+      "cut": "relaxed",
+      "cutLabel": "Relaxed Fit",
+      "color": {
+        "name": "Azul marino oscuro",
+        "hex": "#1b2538"
+      },
+      "size": "XS",
+      "sizeConfirmed": true,
+      "materials": [
+        {
+          "zone": "body_and_sleeves",
+          "composition": "100% algodón (punto de peso medio ~190 gsm, azul marino mate)",
+          "fabricType": "algodon_peso_medio"
+        },
+        {
+          "zone": "crewneck_collar",
+          "composition": "Canalé 1x1 estructurado de algodón (~2.1 cm)",
+          "fabricType": "tejido_acanalado"
+        }
+      ],
+      "paths": {
+        "thumbnail": "thumbnails/K2_thumb.webp",
+        "personLayer": "layers/top_K2.webp",
+        "renders": {
+          "front": "renders/K2_front.webp",
+          "back": "renders/K2_front.webp"
+        }
+      },
+      "notes": "Talla XS confirmada. Tono corregido a azul marino oscuro mate (en lugar de azul rey). Comparte el mismo patrón Relaxed Fit de peso medio que K1, K3 y K5 (puedes pasarla a Por comprar en 1 toque con «Lo tengo» si prefieres dejar solo A3 Slim)."
+    },
+    {
+      "id": "K3",
+      "status": "completed_phase2_photo",
+      "brand": "H&M",
+      "name": "Playera Relaxed Fit gris oscuro",
+      "reference": "1309319012",
+      "officialUrl": "https://www2.hm.com/es_mx/productpage.1309319012.html",
+      "referenceVerification": "catalog_article_search_hm_403",
+      "category": "top",
+      "cut": "relaxed",
+      "cutLabel": "Relaxed Fit",
+      "color": {
+        "name": "Gris carbón",
+        "hex": "#3d4045"
+      },
+      "size": "XS",
+      "sizeConfirmed": true,
+      "materials": [
+        {
+          "zone": "body_and_sleeves",
+          "composition": "100% algodón (punto de peso medio ~190 gsm)",
+          "fabricType": "algodon_peso_medio"
+        },
+        {
+          "zone": "crewneck_collar",
+          "composition": "Canalé 1x1 estructurado de algodón (~2.1 cm)",
+          "fabricType": "tejido_acanalado"
+        }
+      ],
+      "paths": {
+        "thumbnail": "thumbnails/K3_thumb.webp",
+        "personLayer": "layers/top_K3.webp",
+        "renders": {
+          "front": "renders/K3_front.webp",
+          "back": "renders/K3_front.webp"
+        }
+      },
+      "notes": "Talla XS confirmada. Tono gris grafito/carbón claramente diferenciable del negro profundo de A1/A2. Comparte patrón Relaxed Fit con K1 y K2."
+    },
+    {
+      "id": "K4",
+      "status": "completed_phase2_photo",
+      "brand": "H&M",
+      "name": "Playera Regular Fit gris jaspeado",
+      "reference": "0685816053",
+      "officialUrl": "https://www2.hm.com/es_mx/productpage.0685816053.html",
+      "referenceVerification": "catalog_article_search_hm_403",
+      "category": "top",
+      "cut": "regular",
+      "cutLabel": "Regular Fit Jaspeado",
+      "color": {
+        "name": "Gris jaspeado (Melange)",
+        "hex": "#9fa3a9"
+      },
+      "size": "S",
+      "sizeConfirmed": true,
+      "materials": [
+        {
+          "zone": "body_and_sleeves",
+          "composition": "95% algodón, 5% viscosa (punto jersey melange jaspeado)",
+          "fabricType": "algodon_jaspeado"
+        },
+        {
+          "zone": "crewneck_collar",
+          "composition": "Canalé 1x1 clásico en tono gris jaspeado",
+          "fabricType": "tejido_acanalado"
+        }
+      ],
+      "paths": {
+        "thumbnail": "thumbnails/K4_thumb.webp",
+        "personLayer": "layers/top_K4.webp",
+        "renders": {
+          "front": "renders/K4_front.webp",
+          "back": "renders/K4_front.webp"
+        }
+      },
+      "notes": "Talla S confirmada. Corte Regular Fit clásico (punto intermedio entre A1/B slim y K1-K3 relaxed): hombros montados estándar, caída recta cómoda y textura melange fina gris claro."
+    },
+    {
+      "id": "H1",
+      "status": "completed_phase2_photo",
+      "brand": "H&M",
+      "name": "Sudadera negra de cuello redondo",
+      "reference": "1308076013",
+      "officialUrl": "https://www2.hm.com/es_mx/productpage.1308076013.html",
+      "referenceVerification": "catalog_article_search_hm_403",
+      "category": "outer",
+      "cut": "crew",
+      "cutLabel": "Relaxed Cuello Redondo",
+      "color": {
+        "name": "Negro mate",
+        "hex": "#141518"
+      },
+      "size": "S",
+      "sizeConfirmed": true,
+      "materials": [
+        {
+          "zone": "fleece_body",
+          "composition": "60% algodón, 40% poliéster (felpa de peso medio con interior cepillado)",
+          "fabricType": "french_terry_felpa"
+        },
+        {
+          "zone": "rib_trim",
+          "composition": "Cuello redondo, puños y pretina inferior en canalé elástico",
+          "fabricType": "tejido_acanalado"
+        }
+      ],
+      "paths": {
+        "thumbnail": "thumbnails/H1_thumb.webp",
+        "personLayer": "layers/outer_H1.webp",
+        "outerStyle": "closed",
+        "renders": {
+          "front": "renders/H1_front.webp",
+          "back": "renders/H1_front.webp"
+        }
+      },
+      "notes": "Talla S confirmada. Sudadera limpia sin capucha ni bolsillos, hombros caídos, superficie exterior mate tersa y puños/pretina acanalados que asientan de forma controlada en 170 cm."
+    },
+    {
+      "id": "H3",
+      "status": "completed_phase2_photo",
+      "brand": "Zara",
+      "name": "Sudadera Hoodie Relaxed Fit básica negra",
+      "reference": "0761/350/800",
+      "officialUrl": "https://www.zara.com/mx/es/sudadera-hoodie-relaxed-fit-basica-p00761350.html",
+      "referenceVerification": "visual_verified_official_page",
+      "category": "outer",
+      "cut": "hoodie",
+      "cutLabel": "Relaxed Boxy Hoodie",
+      "color": {
+        "name": "Negro profundo",
+        "hex": "#131416"
+      },
+      "size": "S",
+      "sizeConfirmed": true,
+      "materials": [
+        {
+          "zone": "fleece_body",
+          "composition": "63% algodón, 37% poliéster (felpa estructurada con interior afelpado)",
+          "fabricType": "french_terry_estructurado"
+        },
+        {
+          "zone": "hood_and_drawstrings",
+          "composition": "Capucha forrada doble capa con cordones planos anchos de cinta de algodón (~1.2 cm, sin herretes ni ojillos)",
+          "fabricType": "algodon_cinta_plana"
+        },
+        {
+          "zone": "rib_trim",
+          "composition": "99% algodón, 1% elastano en puños y pretina (~6-7 cm)",
+          "fabricType": "tejido_acanalado"
+        }
+      ],
+      "paths": {
+        "thumbnail": "thumbnails/H3_thumb.webp",
+        "personLayer": "layers/outer_H3.webp",
+        "outerStyle": "closed",
+        "renders": {
+          "front": "renders/H3_front.webp",
+          "back": "renders/H3_front.webp"
+        }
+      },
+      "notes": "Verificada directamente en Zara MX y promovida al inventario confirmado (Talla S). Silueta ligeramente boxy con mayor cuerpo que H4, capucha estructurada, cordones planos anchos sin ojillos metálicos y bolsillo canguro trapezoidal con doble pespunte tonal."
+    },
+    {
+      "id": "H4",
+      "status": "completed_phase2_photo",
+      "brand": "H&M",
+      "name": "Sudadera Relaxed Fit negra con capucha",
+      "reference": "0970819001",
+      "officialUrl": "https://www2.hm.com/es_mx/productpage.0970819001.html",
+      "referenceVerification": "catalog_article_search_hm_403",
+      "category": "outer",
+      "cut": "hoodie",
+      "cutLabel": "Relaxed Fit Hoodie",
+      "color": {
+        "name": "Negro mate",
+        "hex": "#16171a"
+      },
+      "size": "S",
+      "sizeConfirmed": true,
+      "materials": [
+        {
+          "zone": "fleece_body",
+          "composition": "60% algodón, 40% poliéster (felpa cepillada de peso medio)",
+          "fabricType": "french_terry_felpa"
+        },
+        {
+          "zone": "hood_and_drawstrings",
+          "composition": "Capucha forrada en punto jersey con cordones tubulares finos clásicos",
+          "fabricType": "algodon_cordon_tubular"
+        },
+        {
+          "zone": "rib_trim",
+          "composition": "Canalé elástico en puños y bajo + bolsillo frontal tipo canguro",
+          "fabricType": "tejido_acanalado"
+        }
+      ],
+      "paths": {
+        "thumbnail": "thumbnails/H4_thumb.webp",
+        "personLayer": "layers/outer_H4.webp",
+        "outerStyle": "closed",
+        "renders": {
+          "front": "renders/H4_front.webp",
+          "back": "renders/H4_front.webp"
+        }
+      },
+      "notes": "Talla S confirmada. Diferencia visual clara frente a H3 (Zara): caída más fluida y menos cuadrada, capucha ligeramente más suave y cordones tubulares delgados en lugar de cintas planas anchas."
+    },
+    {
+      "id": "G7",
+      "status": "completed_phase2_photo",
+      "brand": "H&M",
+      "name": "Rompevientos gris de nylon",
+      "reference": "1320535 (color Gris)",
+      "officialUrl": "https://www2.hm.com/es_mx/productpage.1320535001.html",
+      "referenceVerification": "user_confirmed_grey_colorway",
+      "category": "outer",
+      "cut": "jacket",
+      "cutLabel": "Regular Fit Nylon",
+      "color": {
+        "name": "Gris nylon",
+        "hex": "#6a6f77"
+      },
+      "size": "S",
+      "sizeConfirmed": true,
+      "materials": [
+        {
+          "zone": "outer_shell_nylon",
+          "composition": "100% poliamida (nylon técnico gris repelente al agua con acabado mate seco)",
+          "fabricType": "nylon_tecnico"
+        },
+        {
+          "zone": "mesh_lining",
+          "composition": "Forro interior 100% poliéster (malla transpirable) + abertura trasera de ventilación",
+          "fabricType": "malla_poliester"
+        },
+        {
+          "zone": "front_zipper_and_pockets",
+          "composition": "Cuello alto (sin capucha), cierre frontal completo tono sobre tono, bolsillos de vivo y puños elastizados",
+          "fabricType": "metal_gunmetal"
+        }
+      ],
+      "paths": {
+        "thumbnail": "thumbnails/G7_thumb.webp",
+        "personLayer": "layers/outer_G7.webp",
+        "outerStyle": "closed",
+        "renders": {
+          "front": "renders/G7_front.webp",
+          "back": "renders/G7_front.webp"
+        }
+      },
+      "notes": "Color corregido a gris por el usuario (Talla S). Nylon técnico gris medio/acero repelente al agua con cuello alto (sin capucha), cierre frontal gris tonal y puños elastizados; aporta una capa exterior neutra que contrasta con tus prendas negras."
+    },
+    {
+      "id": "K5",
+      "status": "completed_phase3_photo",
+      "brand": "H&M",
+      "name": "Playera Relaxed Fit negra",
+      "reference": "1309319001",
+      "officialUrl": "https://www2.hm.com/es_mx/productpage.1309319001.html",
+      "referenceVerification": "catalog_article_search_hm_403",
+      "category": "top",
+      "cut": "relaxed",
+      "cutLabel": "Relaxed Fit",
+      "color": {
+        "name": "Negro mate",
+        "hex": "#141417"
+      },
+      "size": "XS",
+      "sizeConfirmed": true,
+      "materials": [
+        {
+          "zone": "body_and_sleeves",
+          "composition": "100% algodón (punto de peso medio ~190 gsm, negro mate profundo)",
+          "fabricType": "algodon_peso_medio"
+        },
+        {
+          "zone": "crewneck_collar",
+          "composition": "Canalé 1x1 estructurado de algodón (~2.1 cm)",
+          "fabricType": "tejido_acanalado"
+        }
+      ],
+      "paths": {
+        "thumbnail": "thumbnails/K5_thumb.webp",
+        "personLayer": "layers/top_K5.webp",
+        "renders": {
+          "front": "renders/K5_front.webp",
+          "back": "renders/K5_front.webp"
+        }
+      },
+      "notes": "Talla XS confirmada. Misma silueta Relaxed Fit de peso medio que K1 (blanca), K2 (azul) y K3 (gris oscuro): hombros caídos, mangas amplias y cuello ancho (~2.1 cm), diferenciada claramente de tus 2 playeras Slim Fit negras (A1 y A2)."
+    },
+    {
+      "id": "C3",
+      "status": "completed_phase3_photo",
+      "brand": "Zara",
+      "name": "Pantalón de vestir negro a cuadros",
+      "reference": "Zara archivo · Cuadros por líneas",
+      "category": "pants",
+      "cut": "straight",
+      "cutLabel": "Vestir Slim/Recto Cuadros",
+      "color": {
+        "name": "Negro / Líneas gris carbón",
+        "hex": "#18191d"
+      },
+      "size": "S",
+      "sizeConfirmed": true,
+      "materials": [
+        {
+          "zone": "tailored_check_fabric",
+          "composition": "Tejido sastrero negro de vestir con patrón discreto de líneas finas gris oscuro formando cuadros (windowpane)",
+          "fabricType": "sastreria_cuadros"
+        },
+        {
+          "zone": "front_button",
+          "composition": "Pretina sastrera con trabillas, botón mate oscuro, bolsillos oblicuos y caída limpia sin doblez",
+          "fabricType": "boton_resina"
+        }
+      ],
+      "paths": {
+        "thumbnail": "thumbnails/C3_thumb.webp",
+        "personLayer": "layers/pants_C3.webp",
+        "renders": {
+          "front": "renders/C3_front.webp",
+          "back": "renders/C3_front.webp"
+        }
+      },
+      "notes": "Pantalón de vestir Zara talla S (temporada anterior): base negra elegante con líneas finas gris carbón que forman cuadros sutiles, corte sastrero limpio y quiebre ligero sobre el calzado sin doblez."
+    },
+    {
+      "id": "P1",
+      "status": "completed_phase3_photo",
+      "brand": "Aéropostale",
+      "name": "Polo negra piqué (sin botones)",
+      "reference": "1156532080 · SKU 1156537132",
+      "officialUrl": "https://www.liverpool.com.mx/tienda/pdp/playera-tipo-polo-para-hombre/1156532080?skuid=1156537132&color=negro&size=ch",
+      "referenceVerification": "visual_verified_official_page",
+      "category": "top",
+      "cut": "regular",
+      "cutLabel": "Polo Regular Piqué",
+      "color": {
+        "name": "Negro mate piqué",
+        "hex": "#151619"
+      },
+      "size": "CH",
+      "sizeConfirmed": true,
+      "materials": [
+        {
+          "zone": "polo_pique_knit",
+          "composition": "Tejido sintético piqué fino tipo panal en negro mate con cuerpo estructurado",
+          "fabricType": "pique_sintetico"
+        },
+        {
+          "zone": "collar_and_placket",
+          "composition": "Cuello polo doblado clásico y aletilla corta abierta en V sin botones visibles; mangas con dobladillo plano",
+          "fabricType": "tejido_pique"
+        },
+        {
+          "zone": "chest_embroidery",
+          "composition": "Bordado discreto tono sobre tono \"A87\" en pecho izquierdo",
+          "fabricType": "bordado_tonal"
+        }
+      ],
+      "paths": {
+        "thumbnail": "thumbnails/P1_thumb.webp",
+        "personLayer": "layers/top_P1.webp",
+        "renders": {
+          "front": "renders/P1_front.webp",
+          "back": "renders/P1_front.webp"
+        }
+      },
+      "notes": "Verificada directamente en Liverpool MX (Talla CH). Se distingue de P2 por su tejido sintético piqué más estructurado, aletilla abierta en V sin botones y terminación plana en mangas (sin puño acanalado)."
+    },
+    {
+      "id": "P2",
+      "status": "completed_phase3_photo",
+      "brand": "Aéropostale",
+      "name": "Polo negra algodón ligero",
+      "reference": "1150324574 · SKU 1150325443",
+      "officialUrl": "https://www.liverpool.com.mx/tienda/pdp/playera-tipo-polo-para-hombre/1150324574?skuid=1150325443&color=negro",
+      "referenceVerification": "visual_verified_official_page",
+      "category": "top",
+      "cut": "regular",
+      "cutLabel": "Polo Algodón Ligero",
+      "color": {
+        "name": "Negro algodón mate",
+        "hex": "#141417"
+      },
+      "size": "CH",
+      "sizeConfirmed": true,
+      "materials": [
+        {
+          "zone": "polo_cotton_knit",
+          "composition": "Algodón de punto fino ligero y suave (tela más delgadita que P1, caída fluida)",
+          "fabricType": "algodon_ligero"
+        },
+        {
+          "zone": "collar_and_placket",
+          "composition": "Cuello polo acanalado, puños acanalados en mangas y 1 botón nacarado blanco visible arriba con costura negra en X",
+          "fabricType": "tejido_acanalado"
+        },
+        {
+          "zone": "chest_embroidery",
+          "composition": "Bordado discreto tono sobre tono \"A87\" en pecho izquierdo",
+          "fabricType": "bordado_tonal"
+        }
+      ],
+      "paths": {
+        "thumbnail": "thumbnails/P2_thumb.webp",
+        "personLayer": "layers/top_P2.webp",
+        "renders": {
+          "front": "renders/P2_front.webp",
+          "back": "renders/P2_front.webp"
+        }
+      },
+      "notes": "Verificada directamente en Liverpool MX (color Negro). Tela de algodón más delgada y suave que P1, con puños acanalados en mangas y 1 botón blanco nacarado visible en el tope de la aletilla."
+    },
+    {
+      "id": "M4",
+      "status": "completed_phase3_photo",
+      "brand": "PUMA",
+      "name": "Suede Classic XXI grises",
+      "reference": "374915-07 · Steel Gray / Puma White",
+      "category": "shoes",
+      "cut": "sneaker",
+      "cutLabel": "Gamuza Clásico",
+      "color": {
+        "name": "Gris acero / Blanco",
+        "hex": "#73767b"
+      },
+      "size": "",
+      "sizeConfirmed": false,
+      "materials": [
+        {
+          "zone": "upper_suede",
+          "composition": "Gamuza aterciopelada completa color gris acero (Steel Gray) con puntera redondeada clásica",
+          "fabricType": "gamuza_gris"
+        },
+        {
+          "zone": "formstrip_and_laces",
+          "composition": "Franja lateral Formstrip blanca, agujetas anchas planas blancas y sello lateral dorado \"PUMA SUEDE\"",
+          "fabricType": "piel_blanca"
+        },
+        {
+          "zone": "outsole",
+          "composition": "Mediasuela y suela clásica de goma blanca texturizada",
+          "fabricType": "caucho_blanco"
+        }
+      ],
+      "paths": {
+        "thumbnail": "thumbnails/M4_thumb.webp",
+        "personLayer": "layers/shoes_M4.webp",
+        "renders": {
+          "front": "renders/M4_front.webp",
+          "back": "renders/M4_front.webp"
+        }
+      },
+      "notes": "Modelo confirmado PUMA Suede Classic XXI (374915-07, Steel Gray / Puma White). Aporta un cuarto par neutro en gamuza gris que equilibra outfits totalmente negros (C1/C3) o con mezclilla azul (D2)."
+    },
+    {
+      "id": "P3",
+      "status": "completed_phase5_photo",
+      "brand": "H&M",
+      "name": "Polo azul marino piqué",
+      "reference": "H&M Basics · Azul marino",
+      "category": "top",
+      "cut": "regular",
+      "cutLabel": "Polo Piqué Clásico",
+      "color": {
+        "name": "Azul marino profundo",
+        "hex": "#1a2438"
+      },
+      "size": "S",
+      "sizeConfirmed": true,
+      "materials": [
+        {
+          "zone": "polo_pique_knit",
+          "composition": "Algodón piqué fino de peso medio en azul marino profundo mate (sin logotipos)",
+          "fabricType": "algodon_pique"
+        },
+        {
+          "zone": "collar_and_placket",
+          "composition": "Cuello polo acanalado, aletilla clásica con 2 botones mate azul marino y puños acanalados en mangas",
+          "fabricType": "tejido_acanalado"
+        }
+      ],
+      "paths": {
+        "thumbnail": "thumbnails/P3_thumb.webp",
+        "personLayer": "layers/top_P3.webp",
+        "renders": {
+          "front": "renders/P3_front.webp",
+          "back": "renders/P3_front.webp"
+        }
+      },
+      "notes": "Talla S confirmada. Polo limpia H&M en azul marino oscuro mate, ideal para elevar looks con D2 azul medio, C1/C3 negros o los pantalones técnico gris/crema."
+    },
+    {
+      "id": "A3",
+      "status": "completed_phase5_photo",
+      "brand": "H&M",
+      "name": "Playera Slim Fit azul marino",
+      "reference": "H&M Slim Fit · Azul marino",
+      "category": "top",
+      "cut": "slim",
+      "cutLabel": "Slim Fit",
+      "color": {
+        "name": "Azul marino oscuro",
+        "hex": "#192336"
+      },
+      "size": "S",
+      "sizeConfirmed": true,
+      "materials": [
+        {
+          "zone": "body_and_sleeves",
+          "composition": "95% algodón, 5% elastano (punto elástico entallado en azul marino mate)",
+          "fabricType": "algodon_elastico_ligero"
+        },
+        {
+          "zone": "crewneck_collar",
+          "composition": "Canalé estrecho (~1.5 cm) en azul marino tono sobre tono",
+          "fabricType": "tejido_acanalado"
+        }
+      ],
+      "paths": {
+        "thumbnail": "thumbnails/A3_thumb.webp",
+        "personLayer": "layers/top_A3.webp",
+        "renders": {
+          "front": "renders/A3_front.webp",
+          "back": "renders/A3_front.webp"
+        }
+      },
+      "notes": "Talla S confirmada. Mismo corte entallado set-in que A1 en azul marino oscuro sobrio (sin tonos azul rey); funciona sola o como base limpia bajo L1, L2 o G7."
+    }
+  ],
+  "shoeOverlays": {
+    "M1": "layers/shoes_M1.webp",
+    "M2": "layers/shoes_M2.webp",
+    "M3": "layers/shoes_M3.webp",
+    "M4": "layers/shoes_M4.webp"
+  },
+  "outfitPreviews": [],
+  "pendingOutfitPreviews": [],
+  "pendingConfirmedInventory": [],
+  "wishlist": [
+    {
+      "id": "D1",
+      "brand": "Zara",
+      "name": "Jeans Slim Fit azul oscuro lavado",
+      "reference": "0774/333/400",
+      "category": "pants",
+      "priority": "alta",
+      "gapNote": "El tono azul índigo más fuerte/lavado del mismo Slim Fit Zara (distinto a tu D2 Azul medio 427); disponible para probar en 170 cm o pasar a tu clóset.",
+      "officialUrl": "https://www.zara.com/mx/es/jeans-slim-fit-basico-p00774333.html",
+      "paths": {
+        "thumbnail": "thumbnails/D1_thumb.webp",
+        "front": "renders/D1_front.webp",
+        "back": "renders/D1_back.webp",
+        "personLayer": "layers/pants_D1.webp"
+      }
+    },
+    {
+      "id": "E1",
+      "brand": "Zara",
+      "name": "Jeans slim negros",
+      "reference": "0774/333/800",
+      "category": "pants",
+      "priority": "alta",
+      "gapNote": "Cubre hueco real: aún no tienes mezclilla negra (solo azul medio D2, técnico C1 y vestir C3).",
+      "officialUrl": "https://www.zara.com/mx/es/jeans-slim-fit-basico-p00774333.html?v1=605259716",
+      "paths": {
+        "thumbnail": "thumbnails/E1_thumb.webp",
+        "front": "renders/E1_front.webp",
+        "personLayer": "layers/pants_E1.webp"
+      }
+    },
+    {
+      "id": "C4",
+      "brand": "Zara",
+      "name": "Pantalón Técnico Confort azul marino",
+      "reference": "4391/440/401",
+      "category": "pants",
+      "priority": "alta",
+      "gapNote": "Verificado en Zara MX (v1=548066492): mismo corte de tu C1 en azul marino profundo; rompe el monocromo en pantalones.",
+      "officialUrl": "https://www.zara.com/mx/es/pantalon-tecnico-confort-p04391440.html?v1=548066492",
+      "paths": {
+        "thumbnail": "thumbnails/C4_thumb.webp",
+        "front": "renders/C4_front.webp",
+        "personLayer": "layers/pants_C4.webp"
+      }
+    },
+    {
+      "id": "C5",
+      "brand": "Zara",
+      "name": "Pantalón Técnico Confort gris",
+      "reference": "4391/440 (tono gris / ref. cercana 507)",
+      "category": "pants",
+      "priority": "alta",
+      "gapNote": "Neutro intermedio muy versátil con playeras/polos negras, blancas y marino. (En Zara MX 4391/440 hoy el tono más cercano es Khaki oscuro 507).",
+      "officialUrl": "https://www.zara.com/mx/es/pantalon-tecnico-confort-p04391440.html?v1=548066495",
+      "paths": {
+        "thumbnail": "thumbnails/C5_thumb.webp",
+        "front": "renders/C5_front.webp",
+        "personLayer": "layers/pants_C5.webp"
+      }
+    },
+    {
+      "id": "C6",
+      "brand": "Zara",
+      "name": "Pantalón Técnico Confort crema",
+      "reference": "4391/440 (tono crema / ref. cercana 704)",
+      "category": "pants",
+      "priority": "alta",
+      "gapNote": "Cubre hueco real de pantalón claro: ilumina al instante todas tus playeras, polos y chamarras negras/marino. (En Zara MX 4391/440 hoy el tono claro es Tostado 704).",
+      "officialUrl": "https://www.zara.com/mx/es/pantalon-tecnico-confort-p04391440.html?v1=548066494",
+      "paths": {
+        "thumbnail": "thumbnails/C6_thumb.webp",
+        "front": "renders/C6_front.webp",
+        "personLayer": "layers/pants_C6.webp"
+      }
+    },
+    {
+      "id": "L2",
+      "brand": "Zara",
+      "name": "Chamarra combinada acolchada azul marino",
+      "reference": "6096/800/401",
+      "category": "outer",
+      "priority": "alta",
+      "gapNote": "Verificada en Zara MX (v1=605305808): mismo diseño que L1 (4 franjas acolchadas + mangas de punto), en azul marino profundo con cierre abierto para capas.",
+      "officialUrl": "https://www.zara.com/mx/es/chamarra-combinada-acolchada-p06096800.html?v1=605305808&v2=2600615",
+      "paths": {
+        "thumbnail": "thumbnails/L2_thumb.webp",
+        "front": "renders/L2_front.webp",
+        "personLayer": "layers/outer_L2.webp",
+        "outerStyle": "open"
+      }
+    },
+    {
+      "id": "I5",
+      "brand": "Zara",
+      "name": "Suéter azul marino oscuro (cuello zipper)",
+      "reference": "5755/360/422",
+      "category": "outer",
+      "priority": "alta",
+      "gapNote": "Cubre hueco de color: rompe la paleta 100% negra en capas superiores con azul marino en punto fino.",
+      "officialUrl": "https://www.zara.com/mx/es/sueter-cuello-zipper-soft-p05755360.html",
+      "paths": {
+        "thumbnail": "thumbnails/I5_thumb.webp",
+        "front": "renders/I5_front.webp",
+        "personLayer": "layers/outer_I5.webp",
+        "outerStyle": "closed"
+      }
+    },
+    {
+      "id": "I1",
+      "brand": "H&M",
+      "name": "Suéter negro de punto fino",
+      "reference": "1286500001",
+      "category": "outer",
+      "priority": "alta",
+      "gapNote": "Cubre hueco real: te falta una capa intermedia elegante de punto fino para smart-casual.",
+      "officialUrl": "https://www2.hm.com/es_mx/productpage.1286500001.html",
+      "paths": {
+        "thumbnail": "thumbnails/I1_thumb.webp",
+        "front": "renders/I1_front.webp",
+        "personLayer": "layers/outer_I1.webp",
+        "outerStyle": "closed"
+      }
+    },
+    {
+      "id": "G2",
+      "brand": "Zara",
+      "name": "Chamarra de antelina negra",
+      "reference": "8281/600/800",
+      "category": "outer",
+      "priority": "media",
+      "gapNote": "Aporta textura distinta (gamuza/antelina) frente al poliéster acolchado L1 y nylon gris G7.",
+      "officialUrl": "https://www.zara.com/mx/es/chamarra-relax-fit-antelina-p08281600.html?v1=545470265&v2=2600615",
+      "paths": {
+        "thumbnail": "thumbnails/G2_thumb.webp",
+        "front": "renders/G2_front.webp",
+        "personLayer": "layers/outer_G2.webp",
+        "outerStyle": "closed"
+      }
+    },
+    {
+      "id": "G1",
+      "brand": "H&M",
+      "name": "Chamarra corta de sarga negra",
+      "reference": "1372056001",
+      "category": "outer",
+      "priority": "media",
+      "gapNote": "Chamarra estructurada corta (sarga/overshirt) ideal para entretiempo con playeras blancas o negras.",
+      "officialUrl": "https://www2.hm.com/es_mx/productpage.1372056001.html",
+      "paths": {
+        "thumbnail": "thumbnails/G1_thumb.webp",
+        "front": "renders/G1_front.webp",
+        "personLayer": "layers/outer_G1.webp",
+        "outerStyle": "closed"
+      }
+    },
+    {
+      "id": "I3",
+      "brand": "H&M",
+      "name": "Suéter negro de cuello alto",
+      "reference": "1286503001",
+      "category": "outer",
+      "priority": "media",
+      "gapNote": "Eleva la silueta en clima frío; combina limpio con D2 azul medio y C3 cuadros.",
+      "officialUrl": "https://www2.hm.com/es_mx/productpage.1286503001.html",
+      "paths": {
+        "thumbnail": "thumbnails/I3_thumb.webp",
+        "front": "renders/I3_front.webp",
+        "personLayer": "layers/outer_I3.webp",
+        "outerStyle": "closed"
+      }
+    },
+    {
+      "id": "I4",
+      "brand": "H&M",
+      "name": "Suéter negro con medio cierre",
+      "reference": "1304711001",
+      "category": "outer",
+      "priority": "media",
+      "gapNote": "Alternativa versátil al punto fino; combina con C1 técnico y D2 jeans.",
+      "officialUrl": "https://www2.hm.com/es_mx/productpage.1304711001.html",
+      "paths": {
+        "thumbnail": "thumbnails/I4_thumb.webp",
+        "front": "renders/I4_front.webp",
+        "personLayer": "layers/outer_I4.webp",
+        "outerStyle": "closed"
+      }
+    },
+    {
+      "id": "C2",
+      "brand": "Zara",
+      "name": "Pantalón Slim Fit Confort negro",
+      "reference": "6861/331/800",
+      "category": "pants",
+      "priority": "baja",
+      "gapNote": "Similar a tu C1 Técnico Confort negro; aporta un ajuste más ceñido en pierna.",
+      "officialUrl": "https://www.zara.com/mx/es/pantalon-slim-fit-confort-p06861331.html?v1=607258279",
+      "paths": {
+        "thumbnail": "thumbnails/C2_thumb.webp",
+        "front": "renders/C2_front.webp",
+        "personLayer": "layers/pants_C2.webp"
+      }
+    },
+    {
+      "id": "F1",
+      "brand": "Zara",
+      "name": "Bomber técnica negra",
+      "reference": "4302/360/800",
+      "category": "outer",
+      "priority": "baja",
+      "gapNote": "Silueta bomber clásica satinada mate; se solapa parcialmente con G7 y L1.",
+      "officialUrl": "https://www.zara.com/mx/es/chamarra-bomber-tecnica-p04302360.html?v1=545456342",
+      "paths": {
+        "thumbnail": "thumbnails/F1_thumb.webp",
+        "front": "renders/F1_front.webp",
+        "personLayer": "layers/outer_F1.webp",
+        "outerStyle": "closed"
+      }
+    },
+    {
+      "id": "F2",
+      "brand": "H&M",
+      "name": "Bomber ligera negra",
+      "reference": "1318394001",
+      "category": "outer",
+      "priority": "baja",
+      "gapNote": "Alternativa más económica a F1 en bomber negra ligera mate.",
+      "officialUrl": "https://www2.hm.com/es_mx/productpage.1318394001.html",
+      "paths": {
+        "thumbnail": "thumbnails/F2_thumb.webp",
+        "front": "renders/F2_front.webp",
+        "personLayer": "layers/outer_F2.webp",
+        "outerStyle": "closed"
+      }
+    },
+    {
+      "id": "F5",
+      "brand": "H&M",
+      "name": "Chamarra acolchada negra",
+      "reference": "1295999001",
+      "category": "outer",
+      "priority": "baja",
+      "gapNote": "Acolchado completo (incluyendo mangas); más abrigadora que L1.",
+      "officialUrl": "https://www2.hm.com/es_mx/productpage.1295999001.html",
+      "paths": {
+        "thumbnail": "thumbnails/F5_thumb.webp",
+        "front": "renders/F5_front.webp",
+        "personLayer": "layers/outer_F5.webp",
+        "outerStyle": "closed"
+      }
+    },
+    {
+      "id": "H2",
+      "brand": "H&M",
+      "name": "Sudadera negra con medio cierre",
+      "reference": "1353878009",
+      "category": "outer",
+      "priority": "baja",
+      "gapNote": "Ya cuentas con 3 sudaderas negras (H1, H3, H4); prioriza punto o color primero.",
+      "officialUrl": "https://www2.hm.com/es_mx/productpage.1353878009.html",
+      "paths": {
+        "thumbnail": "thumbnails/H2_thumb.webp",
+        "front": "renders/H2_front.webp",
+        "personLayer": "layers/outer_H2.webp",
+        "outerStyle": "closed"
+      }
+    },
+    {
+      "id": "H5",
+      "brand": "H&M",
+      "name": "Sudadera negra con cierre completo",
+      "reference": "0852614001",
+      "category": "outer",
+      "priority": "baja",
+      "gapNote": "Práctica con cierre frontal completo; se suma a tus 3 sudaderas negras.",
+      "officialUrl": "https://www2.hm.com/es_mx/productpage.0852614001.html",
+      "paths": {
+        "thumbnail": "thumbnails/H5_thumb.webp",
+        "front": "renders/H5_front.webp",
+        "personLayer": "layers/outer_H5.webp",
+        "outerStyle": "closed"
+      }
+    },
+    {
+      "id": "H6",
+      "brand": "Zara",
+      "name": "Sudadera negra de corte cuadrado (boxy zipper)",
+      "reference": "3443/333/800",
+      "category": "outer",
+      "priority": "baja",
+      "gapNote": "Corte cuadrado moderno con cierre; similar en rol a H5/H3.",
+      "officialUrl": "https://www.zara.com/mx/es/hoodie-boxy-fit-zipper-basica-p03443333.html",
+      "paths": {
+        "thumbnail": "thumbnails/H6_thumb.webp",
+        "front": "renders/H6_front.webp",
+        "personLayer": "layers/outer_H6.webp",
+        "outerStyle": "closed"
+      }
+    }
+  ]
+}
