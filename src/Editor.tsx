@@ -6,15 +6,19 @@ import {loadPhoto,samplePhoto} from './image'
 export function Modal({title,close,children,wide=false}:{title:string,close:()=>void,children:ReactNode,wide?:boolean}){
   const ref=useRef<HTMLDialogElement>(null)
   useEffect(()=>{
+    const prev=document.activeElement instanceof HTMLElement?document.activeElement:null
     const el=ref.current!
     el.showModal()
-    return ()=>el.close()
+    return ()=>{
+      el.close()
+      if(prev&&prev.isConnected)window.requestAnimationFrame(()=>prev.focus({preventScroll:true}))
+    }
   },[])
   return <dialog className={wide?'wide':''} aria-labelledby="dialogTitle" ref={ref} onCancel={e=>{e.preventDefault();close()}}
     onClick={e=>{if(e.target===ref.current)close()}}>
     <div className="content">
       <div className="row dialog-header"><h2 id="dialogTitle">{title}</h2>
-        <button className="icon" onClick={close} aria-label="Cerrar"><X/></button>
+        <button type="button" className="icon-btn" onClick={close} aria-label="Cerrar"><X/></button>
       </div>
       {children}
     </div>
@@ -122,7 +126,7 @@ export function Editor({piece,slot,close,onSave,onDelete}:{
             <label className="check"><input type="checkbox" checked={!!p.print||crop} onChange={e=>{setCrop(e.target.checked);update({print:undefined})}}/>Usar recorte como estampado</label>
             {crop&&<input aria-label="Tamaño del recorte" type="range" min=".08" max=".96" step=".01" value={side} onChange={e=>setSide(+e.target.value)}/>}
           </>}
-          {p.sprite!=null&&<p className="hint">Imagen de ejemplo. El color y el corte se aplican al modelo 3D.</p>}
+          {p.sprite!=null&&<p className="hint">Imagen de muestra. Puedes subir una foto real para sustituirla.</p>}
         </div>
         <div className="fields">
           <label>Nombre<input required maxLength={54} value={p.name} placeholder="Playera slim negra" onChange={e=>update({name:e.target.value})}/></label>
@@ -138,7 +142,7 @@ export function Editor({piece,slot,close,onSave,onDelete}:{
             <label>Marca<input maxLength={32} placeholder="Zara" value={p.brand} onChange={e=>update({brand:e.target.value})}/></label>
             <label>Talla<input maxLength={16} placeholder="S" value={p.size} onChange={e=>update({size:e.target.value})}/></label>
           </div>
-          <label>Color en 3D<span className="color-field"><input aria-label="Color en 3D" type="color" value={p.color} onChange={e=>update({color:e.target.value})}/>{p.color.toUpperCase()}</span></label>
+          <label>Color principal<span className="color-field"><input aria-label="Color principal" type="color" value={p.color} onChange={e=>update({color:e.target.value})}/>{p.color.toUpperCase()}</span></label>
           <label>Enlace del producto <input type="url" placeholder="Opcional · https://…" value={p.source??''} onChange={e=>update({source:e.target.value})}/></label>
         </div>
       </div>

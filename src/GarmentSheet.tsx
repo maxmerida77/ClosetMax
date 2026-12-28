@@ -1,5 +1,15 @@
-import { useState } from 'react'
-import { Check, ExternalLink, FlipHorizontal2, Plus, ShoppingBag, Sparkles, X } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import {
+  Check,
+  ExternalLink,
+  FlipHorizontal2,
+  Lock,
+  Plus,
+  ShoppingBag,
+  Sparkles,
+  Unlock,
+  X,
+} from 'lucide-react'
 import { cuts, labels, type Piece } from './closet'
 import type { RealGarmentMeta } from './antigravity'
 
@@ -8,10 +18,12 @@ type Props = {
   meta?: RealGarmentMeta
   isWorn: boolean
   isOwned: boolean
+  isLocked?: boolean
   priority?: 'alta' | 'media' | 'baja'
   impactSummary?: string
-  onToggleWear: () => void
+  onTryOn: () => void
   onToggleOwned?: () => void
+  onToggleLock?: () => void
   onEdit: () => void
   onClose: () => void
 }
@@ -48,41 +60,83 @@ const zoneLabels: Record<string, string> = {
   formstrip_and_laces: 'Formstrip, agujetas y sello',
 }
 
+const FOCUSABLE = 'button:not(:disabled), a[href], input:not(:disabled), select:not(:disabled), [tabindex]:not([tabindex="-1"])'
+
 export function GarmentSheet({
   piece,
   meta,
   isWorn,
   isOwned,
+  isLocked = false,
   priority,
   impactSummary,
-  onToggleWear,
+  onTryOn,
   onToggleOwned,
+  onToggleLock,
   onEdit,
   onClose,
 }: Props) {
   const [side, setSide] = useState<'front' | 'back'>('front')
-  const hasBack = Boolean(meta?.backPhoto && meta.backPhoto !== meta.frontPhoto)
-  const displayUrl = meta
-    ? side === 'back'
-      ? meta.backPhoto
-      : meta.frontPhoto
-    : piece.photo
+  const sheetRef = useRef<HTMLDivElement>(null)
+  const triggerRef = useRef<HTMLElement | null>(null)
 
+  const hasBack = Boolean(meta?.backPhoto && meta.backPhoto !== meta.frontPhoto)
+  const displayUrl = meta ? (side === 'back' ? meta.backPhoto : meta.frontPhoto) : piece.photo
   const cutLabel = meta?.cutLabel ?? (cuts[piece.slot] as Record<string, string>)[piece.cut] ?? piece.cut
 
+  // P1 Accessibility Fix: Move focus inside modal on open, trap Tab/Shift+Tab, restore trigger focus on close!
+  useEffect(() => {
+    triggerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    const container = sheetRef.current
+    const firstBtn = container?.querySelector<HTMLElement>(FOCUSABLE)
+    firstBtn?.focus({ preventScroll: true })
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== 'Tab' || !container) return
+      const focusables = Array.from(container.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(
+        (el) => el.offsetParent !== null
+      )
+      if (!focusables.length) return
+      const first = focusables[0]
+      const last = focusables[focusables.length - 1]
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault()
+        last.focus({ preventScroll: true })
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault()
+        first.focus({ preventScroll: true })
+      }
+    }
+
+    container?.addEventListener('keydown', onKeyDown)
+    return () => {
+      container?.removeEventListener('keydown', onKeyDown)
+      const prev = triggerRef.current
+      if (prev && prev.isConnected) {
+        window.requestAnimationFrame(() => prev.focus({ preventScroll: true }))
+      }
+    }
+  }, [])
+
   return (
-    <div className="sheet-backdrop" onClick={onClose} role="dialog" aria-modal="true" aria-label={`Detalle de ${piece.name}`}>
-      <div className="garment-sheet" onClick={(e) => e.stopPropagation()}>
+    <div
+      className="sheet-backdrop"
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="garment-sheet-title"
+    >
+      <div className="garment-sheet" ref={sheetRef} onClick={(e) => e.stopPropagation()}>
         <div className="sheet-handle" aria-hidden="true" />
         <header className="sheet-head">
           <div>
             <span className="sheet-eyebrow">
               {piece.brand || labels[piece.slot]}
-              {meta?.reference ? ` · REF ${meta.reference}` : ''}
+              {meta?.reference ? ` · ${meta.reference}` : ''}
             </span>
-            <h2>{piece.name}</h2>
+            <h2 id="garment-sheet-title">{piece.name}</h2>
           </div>
-          <button type="button" className="icon" onClick={onClose} aria-label="Cerrar detalle">
+          <button type="button" className="icon-btn" onClick={onClose} aria-label="Cerrar ficha">
             <X />
           </button>
         </header>
@@ -97,18 +151,10 @@ export function GarmentSheet({
 
             {hasBack && (
               <div className="sheet-side-toggle" role="group" aria-label="Ángulo de fotografía">
-                <button
-                  type="button"
-                  aria-pressed={side === 'front'}
-                  onClick={() => setSide('front')}
-                >
+                <button type="button" aria-pressed={side === 'front'} onClick={() => setSide('front')}>
                   Frente
                 </button>
-                <button
-                  type="button"
-                  aria-pressed={side === 'back'}
-                  onClick={() => setSide('back')}
-                >
+                <button type="button" aria-pressed={side === 'back'} onClick={() => setSide('back')}>
                   <FlipHorizontal2 /> Espalda
                 </button>
               </div>
@@ -117,11 +163,19 @@ export function GarmentSheet({
 
           <div className="sheet-info">
             <div className="sheet-chips">
-              <span className={`spec-chip ${isOwned ? 'owned' : 'wish'}`}>
-                {isOwned ? <><Check /> En mi clóset</> : <><ShoppingBag /> Por comprar</>}
+              <span className={`spec-chip ${isOwned ? 'owned' : 'plan'}`}>
+                {isOwned ? (
+                  <>
+                    <Check /> En mi clóset
+                  </>
+                ) : (
+                  <>
+                    <ShoppingBag /> Por comprar
+                  </>
+                )}
               </span>
               {!isOwned && priority && (
-                <span className={`spec-chip prio-${priority}`}>
+                <span className="spec-chip">
                   {priority === 'alta' ? 'Hueco real' : priority === 'media' ? 'Versatilidad' : 'Opcional'}
                 </span>
               )}
@@ -131,8 +185,9 @@ export function GarmentSheet({
               </span>
               <span className="spec-chip">{cutLabel}</span>
               {piece.size && (
-                <span className="spec-chip accent">
-                  Talla {piece.size}{meta?.sizeConfirmed ? ' confirmada' : ''}
+                <span className="spec-chip">
+                  Talla {piece.size}
+                  {meta?.sizeConfirmed ? ' confirmada' : ''}
                 </span>
               )}
             </div>
@@ -169,53 +224,62 @@ export function GarmentSheet({
             )}
 
             <div className="sheet-actions">
-              <button
-                type="button"
-                className={isWorn ? 'outline' : 'primary'}
-                onClick={() => {
-                  onToggleWear()
-                  onClose()
-                }}
-              >
-                {isWorn ? <><Check /> Puesta en probador (quitar)</> : <><Plus /> Probar en mi outfit</>}
+              <button type="button" className={isWorn ? 'outline' : 'primary'} onClick={onTryOn}>
+                {isWorn ? (
+                  <>
+                    <Check /> Quitar del outfit
+                  </>
+                ) : (
+                  <>
+                    <Plus /> Probar en mi outfit
+                  </>
+                )}
               </button>
-              {onToggleOwned && (
+
+              {isWorn && onToggleLock && (
                 <button
                   type="button"
-                  className={isOwned ? 'outline' : 'outline wish-promote'}
-                  onClick={() => {
-                    onToggleOwned()
-                  }}
+                  className={`outline ${isLocked ? 'is-locked-btn' : ''}`}
+                  aria-pressed={isLocked}
+                  onClick={onToggleLock}
                 >
+                  {isLocked ? (
+                    <>
+                      <Lock /> Desbloquear
+                    </>
+                  ) : (
+                    <>
+                      <Unlock /> Fijar prenda
+                    </>
+                  )}
+                </button>
+              )}
+
+              {onToggleOwned && (
+                <button type="button" className="outline" onClick={onToggleOwned}>
                   {isOwned ? (
                     <>
                       <ShoppingBag /> Pasar a Por comprar
                     </>
                   ) : (
                     <>
-                      <Check /> Marcar «Ya la tengo»
+                      <Check /> Ya la tengo
                     </>
                   )}
                 </button>
               )}
+
               <button
                 type="button"
                 className="outline"
-                onClick={() => {
-                  onClose()
-                  onEdit()
-                }}
+                onClick={onEdit}
               >
                 Editar
               </button>
+
               {meta?.officialUrl && (
-                <a
-                  className="link"
-                  href={meta.officialUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <ExternalLink /> Ficha oficial
+                <a className="link" href={meta.officialUrl} target="_blank" rel="noreferrer">
+                  <ExternalLink /> Tienda
                 </a>
               )}
             </div>

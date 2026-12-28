@@ -1,4 +1,4 @@
-const CACHE = 'closetmax-v14'
+const CACHE = 'closetmax-v16'
 const BASE = new URL('./', self.location.href).href
 const toUrl = (rel) => new URL(rel, BASE).href
 

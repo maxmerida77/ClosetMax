@@ -3,6 +3,7 @@ import { remove, same, slots, type Closet, type Look, type Outfit, type Piece, t
 const BASE_URL = ((import.meta as { env?: { BASE_URL?: string } }).env?.BASE_URL ?? '/').replace(/\/?$/, '/')
 export const ANTIGRAVITY_BASE = `${BASE_URL}prendas-3d/antigravity/`
 export const OWNERSHIP_STORAGE_KEY = 'closetmax.ownership.v1'
+export const LAST_OWNED_LOOK_KEY = 'closetmax.lastOwned.v1'
 
 export type OwnershipState = 'owned' | 'wishlist'
 export type OwnershipOverrides = Record<string, OwnershipState>
@@ -123,6 +124,33 @@ export function saveOwnershipOverrides(overrides: OwnershipOverrides): void {
     if (typeof localStorage === 'undefined') return
     if (!Object.keys(overrides).length) localStorage.removeItem(OWNERSHIP_STORAGE_KEY)
     else localStorage.setItem(OWNERSHIP_STORAGE_KEY, JSON.stringify(overrides))
+  } catch {
+    /* noop */
+  }
+}
+
+export function loadLastOwnedLook(): Look | undefined {
+  try {
+    if (typeof localStorage === 'undefined') return undefined
+    const raw = localStorage.getItem(LAST_OWNED_LOOK_KEY)
+    if (!raw) return undefined
+    const parsed = JSON.parse(raw) as Record<string, unknown>
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return undefined
+    const clean: Look = {}
+    for (const s of slots) {
+      if (typeof parsed[s] === 'string' && parsed[s]) clean[s] = parsed[s] as string
+    }
+    return Object.keys(clean).length ? clean : undefined
+  } catch {
+    return undefined
+  }
+}
+
+export function saveLastOwnedLook(look: Look): void {
+  try {
+    if (typeof localStorage === 'undefined') return
+    if (!Object.keys(look).length) return
+    localStorage.setItem(LAST_OWNED_LOOK_KEY, JSON.stringify(look))
   } catch {
     /* noop */
   }
@@ -599,6 +627,122 @@ export function detectCutGroup(
   return { key: 'shoes-all', label: 'Calzado · Tenis', rank: 40 }
 }
 
+export function shortGarmentCue(p: Piece, meta?: RealGarmentMeta): string {
+  const txt = `${meta?.cutLabel ?? ''} ${p.name}`.toLowerCase()
+  if (p.slot === 'top') {
+    if (/piqu[eé]/.test(txt)) return 'Piqué'
+    if (/algod[oó]n ligero/.test(txt)) return 'Algodón'
+    if (/polo/.test(txt)) return 'Polo'
+    if (p.cut === 'slim') return 'Slim'
+    if (p.cut === 'regular') return 'Regular'
+    if (p.cut === 'relaxed' || p.cut === 'oversized') return 'Relaxed'
+    return p.size || p.brand || 'Playera'
+  }
+  if (p.slot === 'pants') {
+    if (/standard/.test(txt)) return 'Standard'
+    if (/cuadro/.test(txt)) return 'Cuadros'
+    if (/t[eé]cnico|confort/.test(txt)) return p.cut === 'slim' ? 'Slim' : 'Técnico'
+    if (/slim/.test(txt) || p.cut === 'slim') return 'Slim'
+    return 'Recto'
+  }
+  if (p.slot === 'shoes') {
+    if (/samba/.test(txt)) return 'Samba'
+    if (/gazelle/.test(txt)) return 'Gazelle'
+    if (/campo/.test(txt)) return 'Campo'
+    if (/suede/.test(txt)) return 'Suede'
+    return p.brand || 'Tenis'
+  }
+  if (/boxy/.test(txt)) return 'Boxy'
+  if (/medio cierre|zipper/.test(txt)) return 'Medio cierre'
+  if (/cierre completo/.test(txt)) return 'Cierre'
+  if (/cuello alto/.test(txt)) return 'Cuello alto'
+  if (/punto fino/.test(txt)) return 'Punto fino'
+  if (/cuello redondo/.test(txt)) return 'Cuello red.'
+  if (/hoodie|capucha/.test(txt)) return 'Hoodie'
+  if (/acolchad/.test(txt)) return 'Acolchada'
+  if (/antelina/.test(txt)) return 'Antelina'
+  if (/sarga/.test(txt)) return 'Sarga'
+  if (/nylon|rompevientos/.test(txt)) return 'Nylon'
+  if (/bomber t[eé]cnica/.test(txt)) return 'Técnica'
+  if (/bomber ligera/.test(txt)) return 'Ligera'
+  if (/bomber/.test(txt)) return 'Bomber'
+  return p.brand || 'Capa'
+}
+
+/**
+ * Phase 3 Category Grouping (matches 04-closet-completo.html & master prompt):
+ * - Playeras: Slim, Regular, Relaxed, Polo
+ * - Pantalones: Mezclilla, Técnico, Vestir
+ * - Capas: Chamarras, Sudaderas, Suéteres
+ * - Calzado: Tenis
+ */
+export function detectCategorySubgroup(
+  p: Piece,
+  meta?: RealGarmentMeta
+): { key: string; label: string; rank: number } {
+  const text = `${meta?.cutLabel ?? ''} ${p.name}`.toLowerCase()
+  if (p.slot === 'top') {
+    if (/\bpolo\b/.test(text) || /^P\d+$/i.test(p.id)) return { key: 'Polo', label: 'Polo', rank: 4 }
+    if (p.cut === 'slim') return { key: 'Slim', label: 'Slim', rank: 1 }
+    if (p.cut === 'regular') return { key: 'Regular', label: 'Regular', rank: 2 }
+    if (p.cut === 'relaxed' || p.cut === 'oversized') return { key: 'Relaxed', label: 'Relaxed', rank: 3 }
+    return { key: 'Otros', label: 'Otros', rank: 9 }
+  }
+  if (p.slot === 'pants') {
+    if (p.cut === 'tech' || /t[eé]cnico|confort/.test(text)) return { key: 'Técnico', label: 'Técnico', rank: 2 }
+    if (/jean|mezclilla/.test(text) || p.cut === 'slim') return { key: 'Mezclilla', label: 'Mezclilla', rank: 1 }
+    return { key: 'Vestir', label: 'Vestir', rank: 3 }
+  }
+  if (p.slot === 'outer') {
+    if (/su[eé]ter|punto/.test(text)) return { key: 'Suéteres', label: 'Suéteres', rank: 3 }
+    if (p.cut === 'hoodie' || p.cut === 'crew' || /hoodie|sudadera|capucha/.test(text)) {
+      return { key: 'Sudaderas', label: 'Sudaderas', rank: 2 }
+    }
+    return { key: 'Chamarras', label: 'Chamarras', rank: 1 }
+  }
+  return { key: 'Tenis', label: 'Tenis', rank: 1 }
+}
+
+/**
+ * Computes minimal disambiguation tags inside a visual group (Phase 3):
+ * - If every piece in a group has a distinct visual color, returns '' (zero visual noise!).
+ * - When two pieces look similar (same color family inside the same group), uses Brand
+ *   ("Zara" vs "Mango"), or if brand also matches, uses concise fabric/cut/size cue
+ *   ("Piqué" vs "Algodón", "Cuello red." vs "Hoodie", etc.).
+ */
+export function computeMinimalLabels(
+  groupItems: Piece[],
+  catalog: AntigravityCatalog | null
+): Record<string, string> {
+  const result: Record<string, string> = {}
+  const byColor = new Map<string, Piece[]>()
+  for (const p of groupItems) {
+    const ck = detectColorFamily(p, getCatalogMeta(catalog, p.id)).key
+    const list = byColor.get(ck) ?? []
+    list.push(p)
+    byColor.set(ck, list)
+  }
+  const hasAnyTwin = Array.from(byColor.values()).some((arr) => arr.length > 1)
+  if (!hasAnyTwin) return result
+
+  for (const p of groupItems) {
+    const meta = getCatalogMeta(catalog, p.id)
+    const ck = detectColorFamily(p, meta).key
+    const twins = byColor.get(ck) ?? []
+    const sameBrandTwin = twins.some((other) => other.id !== p.id && other.brand.trim() === p.brand.trim())
+    if (sameBrandTwin) {
+      const cue = shortGarmentCue(p, meta)
+      const sameCueTwin = twins.some(
+        (other) => other.id !== p.id && shortGarmentCue(other, getCatalogMeta(catalog, other.id)) === cue
+      )
+      result[p.id] = sameCueTwin ? [cue, p.size || p.brand].filter(Boolean).join(' · ') : cue
+    } else {
+      result[p.id] = p.brand || shortGarmentCue(p, meta)
+    }
+  }
+  return result
+}
+
 export function groupClosetItems(
   items: Piece[],
   catalog: AntigravityCatalog | null,
@@ -708,13 +852,14 @@ export function mergeUnifiedCloset(stored: Closet, catalog: AntigravityCatalog |
 
   if (!hasRealClothing && same(stored.look, legacyDefault)) {
     const hero: Look = {}
-    if (catalogIdSet.has('A1')) hero.top = 'A1'
+    if (catalogIdSet.has('B')) hero.top = 'B'
+    else if (catalogIdSet.has('A1')) hero.top = 'A1'
     if (catalogIdSet.has('D2')) hero.pants = 'D2'
-    if (catalogIdSet.has('L1')) hero.outer = 'L1'
-    if (catalogIdSet.has('M1')) hero.shoes = 'M1'
+    if (catalogIdSet.has('M2')) hero.shoes = 'M2'
+    else if (catalogIdSet.has('M1')) hero.shoes = 'M1'
     if (Object.keys(hero).length) nextLook = hero
-  } else if (hasRealClothing && (!nextLook.shoes || nextLook.shoes.startsWith('s')) && catalogIdSet.has('M1')) {
-    nextLook.shoes = 'M1'
+  } else if (hasRealClothing && (!nextLook.shoes || nextLook.shoes.startsWith('s')) && (catalogIdSet.has('M2') || catalogIdSet.has('M1'))) {
+    nextLook.shoes = catalogIdSet.has('M2') ? 'M2' : 'M1'
   }
 
   const nextSaved = stored.saved
@@ -731,7 +876,17 @@ export function mergeUnifiedCloset(stored: Closet, catalog: AntigravityCatalog |
     })
     .filter((o) => Object.keys(o.look).length > 0)
 
-  return { ...stored, items, look: nextLook, saved: nextSaved }
+  let nextLastOwned: Look | undefined = undefined
+  if (stored.lastOwnedLook) {
+    const cleanLast: Look = {}
+    for (const s of slots) {
+      const id = stored.lastOwnedLook[s]
+      if (id && items.some((p) => p.id === id && p.slot === s)) cleanLast[s] = id
+    }
+    if (Object.keys(cleanLast).length) nextLastOwned = cleanLast
+  }
+
+  return { ...stored, items, look: nextLook, saved: nextSaved, lastOwnedLook: nextLastOwned }
 }
 
 export function syncOwnedCloset(
@@ -864,11 +1019,15 @@ export function buildRealRunwayOutfits(catalog: AntigravityCatalog | null, items
   const fallbackShoe = shoesOrder[0] ?? (has('s5') ? 's5' : undefined)
 
   const candidates: Array<{ id: string; name: string; ids: string[]; shoe?: string }> = [
+    { id: 'real-b-d2-m2', name: 'Limpio · Slim blanca Zara + Jeans azul medio + VEJA', ids: ['B', 'D2'], shoe: 'M2' },
+    { id: 'real-a1-e2-m1', name: 'Monocromo denim · Slim negra Mango + Standard negro + Samba', ids: ['A1', 'E2'], shoe: 'M1' },
+    { id: 'real-k2-c1-m3', name: 'Relajado marino · Relaxed marino XS + Técnico negro + Gazelle', ids: ['K2', 'C1'], shoe: 'M3' },
+    { id: 'real-k4-d2-m4', name: 'Casual neutro · Regular gris jaspeado + Jeans medio + PUMA Suede', ids: ['K4', 'D2'], shoe: 'M4' },
     { id: 'real-k1-e2-m1', name: 'Contraste recto · Relaxed blanca XS + Standard negro Pull&Bear + Samba', ids: ['K1', 'E2'], shoe: 'M1' },
-    { id: 'real-a1-e2-l1-m4', name: 'Monocromo denim · Slim S + Standard negro + L1 + PUMA Suede', ids: ['A1', 'E2', 'L1'], shoe: 'M4' },
+    { id: 'real-a1-d2-l1-m1', name: 'Capas casual · Slim S + Jeans medio + L1 + Samba OG', ids: ['A1', 'D2', 'L1'], shoe: 'M1' },
     { id: 'real-p3-d2-m2', name: 'Smart-casual · Polo marino P3 + Jeans medio + VEJA', ids: ['P3', 'D2'], shoe: 'M2' },
     { id: 'real-a3-c1-m1', name: 'Limpio · Slim azul marino A3 + Técnico negro + Samba', ids: ['A3', 'C1'], shoe: 'M1' },
-    { id: 'real-a1-d2-l1-m1', name: 'Capas casual · Slim S + Jeans medio + L1 + Samba OG', ids: ['A1', 'D2', 'L1'], shoe: 'M1' },
+    { id: 'real-a1-e2-l1-m4', name: 'Capas denim · Slim S + Standard negro + L1 + PUMA Suede', ids: ['A1', 'E2', 'L1'], shoe: 'M4' },
     { id: 'real-p2-c3-m2', name: 'Smart-casual · Polo algodón P2 + Vestir cuadros C3 + VEJA', ids: ['P2', 'C3'], shoe: 'M2' },
     { id: 'real-k5-c3-m4', name: 'Relajado sastrero · Relaxed negra XS + Vestir C3 + PUMA Suede', ids: ['K5', 'C3'], shoe: 'M4' },
     { id: 'real-p1-d2-m4', name: 'Casual limpio · Polo piqué P1 + Jeans + PUMA Suede gris', ids: ['P1', 'D2'], shoe: 'M4' },
@@ -889,7 +1048,7 @@ export function buildRealRunwayOutfits(catalog: AntigravityCatalog | null, items
     if (!c.ids.every(has)) continue
     const look: Look = {}
     for (const id of c.ids) {
-      const slot = catalog.byId[id]?.category
+      const slot = getCatalogMeta(catalog, id)?.category ?? items.find((p) => p.id === id)?.slot
       if (slot) look[slot] = id
     }
     const shoePick = c.shoe && has(c.shoe) ? c.shoe : fallbackShoe
@@ -899,4 +1058,45 @@ export function buildRealRunwayOutfits(catalog: AntigravityCatalog | null, items
     }
   }
   return out
+}
+
+/**
+ * Builds the daily swipeable runway strictly from currently owned pieces:
+ * combines curated owned looks + saved outfits whose pieces are ALL owned,
+ * deduplicated by garment combination, excluding Por comprar & planned outfits.
+ */
+export function buildDailyOwnedRunway(
+  catalog: AntigravityCatalog | null,
+  ownedPieces: Piece[],
+  ownedIds: Set<string>,
+  saved: Outfit[]
+): Outfit[] {
+  const realDeck = buildRealRunwayOutfits(catalog, ownedPieces)
+  const ownedSaved = saved.filter((o) => {
+    const ids = Object.values(o.look).filter((v): v is string => Boolean(v))
+    return ids.length > 0 && ids.every((id) => ownedIds.has(id))
+  })
+  const merged: Outfit[] = []
+  const pushUnique = (o: Outfit) => {
+    if (!merged.some((other) => same(other.look, o.look))) merged.push(o)
+  }
+  // Interleave curated daily looks first (so opening swipe feels fresh & consistent), then owned saved looks
+  for (const o of realDeck) pushUnique(o)
+  for (const o of ownedSaved) pushUnique(o)
+  // Fallback combinations if owned catalog is custom/minimal
+  if (merged.length < 4 && ownedPieces.length) {
+    const bySlot = (s: Slot) => ownedPieces.filter((p) => p.slot === s)
+    const tops = bySlot('top')
+    const pants = bySlot('pants')
+    const shoes = bySlot('shoes')
+    const maxLen = Math.max(tops.length, pants.length, shoes.length)
+    for (let i = 0; i < maxLen && merged.length < 16; i++) {
+      const look: Look = {}
+      if (tops.length) look.top = tops[i % tops.length].id
+      if (pants.length) look.pants = pants[i % pants.length].id
+      if (shoes.length) look.shoes = shoes[i % shoes.length].id
+      if (Object.keys(look).length) pushUnique({ id: `owned-auto-${i}`, name: `Combinación ${i + 1}`, look })
+    }
+  }
+  return merged
 }

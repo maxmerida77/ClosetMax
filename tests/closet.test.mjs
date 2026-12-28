@@ -1,7 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {initial, wear, toggle, savePiece, remove, same, runway, validate, slots} from '../src/closet.ts'
-import {applyOwnership, buildRealRunwayOutfits, computePurchaseImpact, getActiveShoeOverlay, groupClosetItems, matchRealOutfit, mergeRealCloset, mergeUnifiedCloset, resolveModularStack, syncOwnedCloset} from '../src/antigravity.ts'
+import {applyOwnership, buildDailyOwnedRunway, buildRealRunwayOutfits, computeMinimalLabels, computePurchaseImpact, detectCategorySubgroup, getActiveShoeOverlay, groupClosetItems, matchRealOutfit, mergeRealCloset, mergeUnifiedCloset, resolveModularStack, syncOwnedCloset} from '../src/antigravity.ts'
+import {buildProvisionalLookName, createOutfitSession, isLookOwned, popOverlay, pushOverlay, recordDirectLookChange, revalidateOutfitSession, shuffleWithLocks, stepOutfitSession, stepStableDeck, truncateWholeWords} from '../src/navStack.ts'
 import {dominant} from '../src/image.ts'
 test('Básicos del perfil y capas independientes',()=>{
   assert.equal(initial.body.height,170)
@@ -186,4 +187,189 @@ test('Unifica prendas propias y Por comprar en un solo catálogo, agrupa por est
   const pagesBackup=structuredClone(unified)
   pagesBackup.items[0].photo='/ClosetMax/prendas-3d/antigravity/thumbnails/A1_thumb.webp?v=13'
   assert.deepEqual(validate(structuredClone(pagesBackup)),pagesBackup)
+})
+test('Recorrido diario excluye compras pendientes, candado completo protege el outfit y pila Atrás restaura contexto',()=>{
+  const ownedPieces=[
+    {id:'B',slot:'top',cut:'slim',color:'#f4f4f2',name:'Playera Slim Fit blanca',brand:'Zara',size:'S'},
+    {id:'A1',slot:'top',cut:'slim',color:'#131316',name:'Playera Slim Fit negra',brand:'Mango',size:'S'},
+    {id:'D2',slot:'pants',cut:'slim',color:'#4b698e',name:'Jeans Slim Fit azul medio',brand:'Zara',size:''},
+    {id:'E2',slot:'pants',cut:'straight',color:'#17181c',name:'Jeans Standard Fit negros',brand:'Pull&Bear',size:''},
+    {id:'M2',slot:'shoes',cut:'sneaker',color:'#f5f4f0',name:'VEJA Campo',brand:'VEJA',size:''},
+    {id:'M1',slot:'shoes',cut:'sneaker',color:'#f4f4f1',name:'adidas Samba OG',brand:'adidas',size:''},
+  ]
+  const wishlistPant={id:'C6',slot:'pants',cut:'tech',color:'#d8d0c1',name:'Pantalón Técnico Confort crema',brand:'Zara',size:''}
+  const ownedIds=new Set(ownedPieces.map(p=>p.id))
+  const saved=[
+    {id:'s-owned',name:'Propio',look:{top:'B',pants:'E2',shoes:'M1'}},
+    {id:'s-plan',name:'Planeado',look:{top:'B',pants:'C6',shoes:'M2'}},
+  ]
+  const daily=buildDailyOwnedRunway(null,ownedPieces,ownedIds,saved)
+  assert.ok(daily.some(o=>o.id==='s-owned'))
+  assert.ok(!daily.some(o=>o.look.pants==='C6'))
+  const deck=daily.map(o=>o.look)
+  const s1=stepStableDeck(deck,0,1)
+  const s2=stepStableDeck(deck,s1.index,1)
+  const back=stepStableDeck(deck,s2.index,-1)
+  assert.deepEqual(back.look,s1.look)
+
+  // All worn slots locked -> shuffle leaves outfit untouched
+  const allLockedRes=shuffleWithLocks({top:'B',pants:'C6',shoes:'M2'},{top:true,pants:true,shoes:true},ownedPieces,[...ownedPieces,wishlistPant])
+  assert.equal(allLockedRes.allLocked,true)
+  assert.equal(allLockedRes.changed,false)
+  assert.deepEqual(allLockedRes.look,{top:'B',pants:'C6',shoes:'M2'})
+
+  // Locking only Por comprar pant preserves C6 and mixes rest from owned pieces
+  const mixedPlan=shuffleWithLocks({top:'B',pants:'C6',shoes:'M2'},{pants:true},ownedPieces,[...ownedPieces,wishlistPant],()=>0.1)
+  assert.equal(mixedPlan.allLocked,false)
+  assert.equal(mixedPlan.look.pants,'C6')
+  assert.ok(ownedIds.has(mixedPlan.look.top))
+  assert.ok(ownedIds.has(mixedPlan.look.shoes))
+
+  // Provisional name distinguishes planned vs owned
+  assert.ok(buildProvisionalLookName([ownedPieces[0],wishlistPant],ownedIds).startsWith('Plan · '))
+  assert.ok(!buildProvisionalLookName([ownedPieces[0],ownedPieces[2]],ownedIds).startsWith('Plan · '))
+
+  // Android Back overlay stack restores exact nested context (sheet -> closet-cat -> alts -> rack -> home)
+  let stack=[]
+  stack=pushOverlay(stack,{type:'rack'})
+  stack=pushOverlay(stack,{type:'alts',slot:'top'})
+  stack=pushOverlay(stack,{type:'closet-cat',slot:'top'})
+  stack=pushOverlay(stack,{type:'sheet',pieceId:'B'})
+  assert.equal(stack.length,4)
+  stack=popOverlay(stack)
+  assert.equal(stack[stack.length-1].type,'closet-cat')
+  stack=popOverlay(stack)
+  assert.equal(stack[stack.length-1].type,'alts')
+  stack=popOverlay(stack)
+  assert.equal(stack[stack.length-1].type,'rack')
+  stack=popOverlay(stack)
+  assert.equal(stack.length,0)
+})
+
+test('Fase 1: OutfitSession recupera las 4 prendas exactas tras vestir guardado, editar playera o mezclar, y persiste lastOwned',()=>{
+  const deck=[
+    {top:'B',pants:'D2',shoes:'M2'},
+    {top:'A1',pants:'E2',shoes:'M1'},
+    {top:'K2',pants:'C1',shoes:'M3'},
+  ]
+  const ownedIds=new Set(['B','A1','K2','K1','D2','E2','C1','M1','M2','M3','L1'])
+  let session=createOutfitSession(deck,deck[0],undefined,ownedIds)
+
+  // 1) Vestir un outfit guardado con 4 categorías -> avanzar -> regresar debe devolver exactamente esas 4 prendas
+  const savedLook={top:'K1',pants:'E2',shoes:'M1',outer:'L1'}
+  session=recordDirectLookChange(session,deck[0],savedLook,true,true)
+  const fwd1=stepOutfitSession(session,savedLook,ownedIds,1)
+  assert.ok(fwd1.look && !same(fwd1.look,savedLook))
+  const back1=stepOutfitSession(fwd1.session,fwd1.look,ownedIds,-1)
+  assert.deepEqual(back1.look,savedLook)
+
+  // 2) Editar una sola playera (sin guardar) -> avanzar -> regresar recupera exactamente ese look editado
+  const editedLook={...savedLook,top:'B'}
+  session=recordDirectLookChange(back1.session,savedLook,editedLook,true,true)
+  const fwd2=stepOutfitSession(session,editedLook,ownedIds,1)
+  const back2=stepOutfitSession(fwd2.session,fwd2.look,ownedIds,-1)
+  assert.deepEqual(back2.look,editedLook)
+
+  // 3) Probar una compra (Plan) conserva intacto lastOwned para "Volver a mi look" incluso tras recargar
+  const planLook={top:'B',pants:'C6',shoes:'M2'}
+  const withPlan=recordDirectLookChange(back2.session,editedLook,planLook,true,false)
+  assert.deepEqual(withPlan.lastOwned,editedLook)
+  const afterReload=createOutfitSession(deck,planLook,withPlan.lastOwned,ownedIds)
+  assert.equal(isLookOwned(planLook,ownedIds),false)
+  assert.deepEqual(afterReload.lastOwned,editedLook)
+
+  // 4) Avanzar desde un Plan y regresar recupera el Plan, sin contaminar lastOwned
+  const fwdPlan=stepOutfitSession(afterReload,planLook,ownedIds,1)
+  assert.equal(isLookOwned(fwdPlan.look,ownedIds),true)
+  const backPlan=stepOutfitSession(fwdPlan.session,fwdPlan.look,ownedIds,-1)
+  assert.deepEqual(backPlan.look,planLook)
+  assert.equal(isLookOwned(backPlan.session.lastOwned,ownedIds),true)
+
+  // 5) Revalidar limpia looks que dejaron de ser propios
+  const shrunkOwned=new Set(['B','D2','M2'])
+  const reval=revalidateOutfitSession(back2.session,[deck[0]],deck[0],shrunkOwned)
+  assert.ok(reval.prev.every(l=>isLookOwned(l,shrunkOwned)))
+  assert.deepEqual(reval.lastOwned,deck[0])
+})
+
+test('Fase 1: Combinar al azar jamás mete compras pendientes en categorías libres (incluso con 0 calzado propio)',()=>{
+  const ownedNoShoes=[
+    {id:'B',slot:'top',cut:'slim',color:'#f4f4f2',name:'Playera Slim Fit blanca',brand:'Zara',size:'S'},
+    {id:'A1',slot:'top',cut:'slim',color:'#131316',name:'Playera Slim Fit negra',brand:'Mango',size:'S'},
+    {id:'D2',slot:'pants',cut:'slim',color:'#4b698e',name:'Jeans Slim Fit',brand:'Zara',size:''},
+  ]
+  const wishlistShoe={id:'M9',slot:'shoes',cut:'sneaker',color:'#111111',name:'Tenis pendientes',brand:'adidas',size:''}
+  const res=shuffleWithLocks({top:'B',pants:'D2'},{},ownedNoShoes,[...ownedNoShoes,wishlistShoe],()=>0.5)
+  assert.equal(res.allLocked,false)
+  assert.equal(res.look.shoes,undefined)
+  assert.notEqual(res.look.shoes,'M9')
+
+  // Con 0 prendas propias no inventa nada
+  const emptyRes=shuffleWithLocks({},{},[], [wishlistShoe], ()=>0.5)
+  assert.equal(emptyRes.changed,false)
+  assert.deepEqual(emptyRes.look,{})
+
+  // Con 1 sola prenda propia no falla ni agrega wishlist
+  const oneRes=shuffleWithLocks({top:'B'},{},[ownedNoShoes[0]],[ownedNoShoes[0],wishlistShoe],()=>0.5)
+  assert.equal(oneRes.look.top,'B')
+  assert.equal(oneRes.look.shoes,undefined)
+})
+
+test('Fase 1 y 3: Respaldos incluyen ownership + lastOwnedLook manteniendo compatibilidad legacy, y títulos no cortan palabras',()=>{
+  const extended=structuredClone(initial)
+  extended.ownership={s0:'wishlist',s1:'owned'}
+  extended.lastOwnedLook={top:'s1',pants:'s2',shoes:'s5'}
+  assert.deepEqual(validate(structuredClone(extended)),extended)
+
+  // Respaldo legacy sin ownership ni lastOwnedLook sigue siendo 100% válido
+  const legacy=structuredClone(initial)
+  delete legacy.ownership
+  delete legacy.lastOwnedLook
+  assert.deepEqual(validate(structuredClone(legacy)),legacy)
+
+  // Truncamiento por palabras completas (jamás "Gazel")
+  assert.equal(truncateWholeWords('Regular gris · Técnico negro · adidas Gazelle', 36), 'Regular gris · Técnico negro')
+  const name=buildProvisionalLookName([
+    {id:'K4',slot:'top',cut:'regular',color:'#888',name:'Playera Regular Fit gris jaspeado',brand:'H&M',size:'S'},
+    {id:'C1',slot:'pants',cut:'tech',color:'#111',name:'Pantalón Técnico Confort negro',brand:'Zara',size:''},
+    {id:'M3',slot:'shoes',cut:'sneaker',color:'#111',name:'adidas Gazelle negros',brand:'adidas',size:''},
+  ],new Set(['K4','C1','M3']))
+  assert.ok(!name.includes('Gazel') || name.includes('Gazelle'))
+})
+
+test('Fase 3: Agrupación de categorías y desambiguación mínima (Zara vs Mango en slim blancas, Piqué vs Algodón en polos)',()=>{
+  const slimTees=[
+    {id:'A1',slot:'top',cut:'slim',color:'#131316',name:'Playera Slim Fit negra',brand:'Mango',size:'S'},
+    {id:'B',slot:'top',cut:'slim',color:'#f2f2f0',name:'Playera Slim Fit básica /01 blanca',brand:'Zara',size:'S'},
+    {id:'B2',slot:'top',cut:'slim',color:'#f4f4f1',name:'Playera Slim Fit blanca',brand:'Mango',size:'S'},
+  ]
+  const labelsSlim=computeMinimalLabels(slimTees,null)
+  assert.equal(labelsSlim.B,'Zara')
+  assert.equal(labelsSlim.B2,'Mango')
+
+  const regularTees=[
+    {id:'K6',slot:'top',cut:'regular',color:'#161619',name:'Playera Regular Fit negra',brand:'H&M',size:'S'},
+    {id:'K4',slot:'top',cut:'regular',color:'#9a9da3',name:'Playera Regular Fit gris jaspeado',brand:'H&M',size:'S'},
+  ]
+  const labelsReg=computeMinimalLabels(regularTees,null)
+  assert.deepEqual(labelsReg,{})
+
+  const polos=[
+    {id:'P1',slot:'top',cut:'regular',color:'#151619',name:'Polo negra piqué',brand:'Aéropostale',size:'CH'},
+    {id:'P2',slot:'top',cut:'regular',color:'#151619',name:'Polo negra algodón ligero',brand:'Aéropostale',size:'CH'},
+    {id:'P3',slot:'top',cut:'regular',color:'#1b263b',name:'Polo azul marino',brand:'H&M',size:'S'},
+  ]
+  const labelsPolos=computeMinimalLabels(polos,null)
+  assert.equal(labelsPolos.P1,'Piqué')
+  assert.equal(labelsPolos.P2,'Algodón')
+  assert.equal(labelsPolos.P3,'H&M')
+
+  assert.equal(detectCategorySubgroup(slimTees[0]).label,'Slim')
+  assert.equal(detectCategorySubgroup(polos[0]).label,'Polo')
+  assert.equal(detectCategorySubgroup({id:'C1',slot:'pants',cut:'tech',color:'#111',name:'Pantalón Técnico Confort',brand:'Zara',size:''}).label,'Técnico')
+  assert.equal(detectCategorySubgroup({id:'D2',slot:'pants',cut:'slim',color:'#357',name:'Jeans Slim Fit',brand:'Zara',size:''}).label,'Mezclilla')
+  assert.equal(detectCategorySubgroup({id:'C3',slot:'pants',cut:'straight',color:'#111',name:'Pantalón de vestir negro',brand:'Zara',size:'S'}).label,'Vestir')
+  assert.equal(detectCategorySubgroup({id:'L1',slot:'outer',cut:'jacket',color:'#111',name:'Chamarra acolchada',brand:'Zara',size:'S'}).label,'Chamarras')
+  assert.equal(detectCategorySubgroup({id:'H1',slot:'outer',cut:'crew',color:'#111',name:'Sudadera cuello redondo',brand:'H&M',size:'S'}).label,'Sudaderas')
+  assert.equal(detectCategorySubgroup({id:'SW1',slot:'outer',cut:'crew',color:'#111',name:'Suéter punto fino',brand:'Zara',size:'S'}).label,'Suéteres')
 })

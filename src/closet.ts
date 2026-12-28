@@ -32,7 +32,15 @@ export const measurements = {
 } as const
 export type Body = Record<keyof typeof measurements,number>
 export const defaultBody:Body = {height:170,chest:92,waist:78,hips:94}
-export type Closet = { version:1, body:Body, items:Piece[], saved:Outfit[], look:Look }
+export type Closet = {
+  version: 1
+  body: Body
+  items: Piece[]
+  saved: Outfit[]
+  look: Look
+  ownership?: Record<string, 'owned' | 'wishlist'>
+  lastOwnedLook?: Look
+}
 
 function sample(sprite:number,slot:Slot,cut:string,name:string,color:string,brand='',size=''):Piece {
   return { id:'s'+sprite, slot, cut, color, name, brand, size, sprite }
@@ -85,7 +93,9 @@ export function toggle(look:Look,p:Piece): Look {
 }
 export function remove(c:Closet,p:Piece):Closet {
   const clean=(l:Look)=>l[p.slot]===p.id?without(l,p.slot):l
+  const cleanedLast=c.lastOwnedLook?clean(c.lastOwnedLook):undefined
   return {...c,items:c.items.filter(i=>i.id!==p.id),look:clean(c.look),
+    ...(cleanedLast?{lastOwnedLook:cleanedLast}:{}),
     saved:c.saved.map(o=>clean(o.look)===o.look?o:{...o,look:clean(o.look),preview:undefined})
       .filter(o=>Object.keys(o.look).length)}
 }
@@ -134,7 +144,10 @@ export function validate(value:unknown):Closet {
        !image(p.photo)||!image(p.print)||!model(p.modelUrl)||p.sprite!=null&&(!Number.isInteger(p.sprite)||p.sprite<0||p.sprite>17))return bad()
     ids.add(p.id)
   }
-  const validLook=(l:Look)=>l&&typeof l==='object'&&Object.entries(l).every(([s,id])=>c.items.some(i=>i.slot===s&&i.id===id))
+  const validLook=(l:Look)=>l&&typeof l==='object'&&Object.entries(l).every(([s,id])=>id===undefined||c.items.some(i=>i.slot===s&&i.id===id))
+  const validOwnership=(o:unknown)=>o===undefined||(Boolean(o)&&typeof o==='object'&&!Array.isArray(o)&&Object.values(o as Record<string,unknown>).every(v=>v==='owned'||v==='wishlist'))
   if(!validLook(c.look)||!c.saved.every(o=>typeof o.name==='string'&&typeof o.id==='string'&&image(o.preview)&&validLook(o.look)))return bad()
+  if(c.lastOwnedLook!==undefined&&!validLook(c.lastOwnedLook))return bad()
+  if(!validOwnership(c.ownership))return bad()
   return c
 }

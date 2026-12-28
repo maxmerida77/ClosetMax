@@ -2,7 +2,7 @@ import {createStore,get,getMany,setMany,delMany} from 'idb-keyval'
 import {initial, validate, type Closet, type Piece, type Outfit} from './closet'
 
 const db=createStore('closetmax','wardrobe')
-type Meta = Pick<Closet,'version'|'look'|'body'> & {garments:string[],outfits:string[]}
+type Meta = Pick<Closet,'version'|'look'|'body'|'ownership'|'lastOwnedLook'> & {garments:string[],outfits:string[]}
 const itemKey=(x:{id:string})=>'piece:'+x.id
 const outfitKey=(x:{id:string})=>'outfit:'+x.id
 export async function read():Promise<Closet> {
